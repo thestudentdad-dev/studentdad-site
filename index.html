@@ -15,7 +15,7 @@
 }
 
 body{
-    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     background:#f7f9fc;
     color:#1a202c;
     line-height:1.6;
@@ -41,7 +41,7 @@ body{
 
 .hero p{
     font-size:1.25rem;
-    max-width:700px;
+    max-width:750px;
     margin:auto;
 }
 
@@ -57,6 +57,9 @@ body{
     text-decoration:none;
     font-weight:600;
     transition:.3s;
+    border:none;
+    cursor:pointer;
+    font-size:1rem;
 }
 
 .btn-primary{
@@ -113,7 +116,7 @@ body{
 }
 
 .about{
-    background:#ffffff;
+    background:white;
 }
 
 .cta{
@@ -129,6 +132,54 @@ footer{
     color:#64748b;
 }
 
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.8);
+    overflow:auto;
+}
+
+.modal-content{
+    background:white;
+    margin:5% auto;
+    padding:35px;
+    width:95%;
+    max-width:850px;
+    border-radius:16px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:32px;
+    cursor:pointer;
+    color:#64748b;
+}
+
+.close:hover{
+    color:black;
+}
+
+.modal-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.modal-header h2{
+    margin-bottom:10px;
+}
+
+.modal-header p{
+    color:#64748b;
+}
+
 @media(max-width:768px){
 
 .hero h1{
@@ -141,9 +192,9 @@ footer{
 
 .btn{
     display:block;
-    margin:15px auto;
     width:90%;
     max-width:350px;
+    margin:15px auto;
 }
 
 }
@@ -157,10 +208,14 @@ footer{
 
 <div class="container">
 
-<h1>School Shouldn't Require Sacrificing Everything Else</h1>
+<h1>Helping Nontraditional Students Earn Better Grades Through Systems, Not Motivation</h1>
 
 <p>
-Helping busy adults earn better grades through systems, not motivation.
+Work. Family. School.
+
+Most study advice wasn't built for people balancing all three.
+
+Discover what's holding you back from better grades and build a system that works with your life.
 </p>
 
 <div class="button-group">
@@ -171,11 +226,11 @@ class="btn btn-primary">
 🎯 Take the Student Success Assessment
 </a>
 
-<a
-href="https://embed.filekitcdn.com/e/aMjj2FdSaT6UJ76vyHc2ZG/nomMVmPYHbfWRkYRMW93on/email"
-class="btn btn-secondary">
-📚 Download the A-System
-</a>
+<button
+class="btn btn-secondary"
+onclick="openModal()">
+📚 Get the Busy Student A-System
+</button>
 
 </div>
 
@@ -187,12 +242,12 @@ class="btn btn-secondary">
 
 <div class="container">
 
-<h2>Most Students Don't Need More Motivation.</h2>
+<h2>Most Nontraditional Students Don't Need More Motivation.</h2>
 
 <p>
-They need a better system.
-Whether you're balancing work, family, or a return to school later in life,
-Student Dad helps nontraditional students succeed without burning themselves out.
+Most study advice wasn't created for people balancing work, family, and school at the same time.
+
+Student Dad helps busy adults build systems that lead to better grades without sacrificing everything else.
 </p>
 
 <div class="features">
@@ -231,8 +286,10 @@ Learn systems that improve grades without studying around the clock.
 <h2>Why Student Dad?</h2>
 
 <p>
-I'm a husband, dad, and student. Like many nontraditional students,
-I've had to learn how to balance classes alongside work and family responsibilities.
+I'm a husband, dad, and student.
+
+Like many nontraditional students, I've had to learn how to balance classes alongside work and family responsibilities.
+
 Student Dad exists to help busy adults build systems that produce results.
 </p>
 
@@ -269,6 +326,56 @@ Take The Assessment
 <p>© 2026 Student Dad</p>
 
 </footer>
+
+<!-- KIT MODAL -->
+
+<div id="kitModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<div class="modal-header">
+
+<h2>📚 Get the Busy Student A-System</h2>
+
+<p>
+Learn how working adults earn better grades without studying all day.
+</p>
+
+</div>
+
+<script
+async
+data-uid="4df3b0c47f"
+src="https://the-student-dad.kit.com/4df3b0c47f/index.js">
+</script>
+
+</div>
+
+</div>
+
+<script>
+
+function openModal() {
+    document.getElementById('kitModal').style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('kitModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+
+    var modal = document.getElementById('kitModal');
+
+    if(event.target == modal){
+        modal.style.display = 'none';
+    }
+
+}
+
+</script>
 
 </body>
 </html>
