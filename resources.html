@@ -254,12 +254,32 @@ Step-by-step frameworks for preparing for major exams.
     </p>
 
     <!-- Replace with your Kit embed code -->
-    <script async data-uid="YOUR-KIT-ID"
-      src="https://studentdad.kit.com/YOUR-KIT-ID/index.js">
-    </script>
+    <script async data-uid="4df3b0c47f" src="https://the-student-dad.kit.com/4df3b0c47f/index.js"></script>
 
   </div>
 
 </div>
+<script>
+
+const modal = document.getElementById('emailModal');
+const openBtn = document.getElementById('openModal');
+const closeBtn = document.querySelector('.close');
+
+openBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    modal.style.display = 'flex';
+});
+
+closeBtn.addEventListener('click', function(){
+    modal.style.display = 'none';
+});
+
+window.addEventListener('click', function(e){
+    if(e.target === modal){
+        modal.style.display = 'none';
+    }
+});
+
+</script>
 </body>
 </html>
