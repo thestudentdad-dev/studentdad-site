@@ -13,21 +13,23 @@ body{
     color:#1a202c;
     margin:0;
 }
-<nav style="
-background:white;
-padding:20px;
-text-align:center;
-box-shadow:0 2px 6px rgba(0,0,0,.05);">
+.top-nav{
+    background:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
 
-<a href="index.html" style="margin:0 15px;">Home</a>
+.top-nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#1e3a5f;
+    font-weight:600;
+}
 
-<a href="student-types.html" style="margin:0 15px;">Student Types</a>
-
-<a href="https://tally.so/r/8NKd0z" style="margin:0 15px;">
-Assessment
-</a>
-
-</nav>
+.top-nav a:hover{
+    color:#2563eb;
+}
 .hero{
     background:#0f172a;
     color:white;
@@ -88,7 +90,15 @@ Assessment
 
 </head>
 <body>
+<nav class="top-nav">
 
+<a href="index.html">Home</a>
+
+<a href="student-types.html">Student Types</a>
+
+<a href="https://tally.so/r/8NKd0z">Assessment</a>
+
+</nav>
 <section class="hero">
     <div class="container">
         <h1>The 6 Student Types</h1>
