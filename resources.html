@@ -42,7 +42,7 @@ body{
 
 .modal-content{
     background:white;
-    padding:40px;
+    padding:60px 40px 40px 40px;
     border-radius:12px;
     width:90%;
     max-width:500px;
@@ -52,14 +52,22 @@ body{
 }
 
 .close{
-    position:absolute;
-    top:10px;
+    position:fixed;
+    top:15px;
     right:15px;
-    font-size:36px;
+    width:40px;
+    height:40px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
     font-weight:bold;
     color:#000;
-    z-index:10000;
+    z-index:99999;
     cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
 }
 
 .container{
@@ -250,7 +258,7 @@ Step-by-step frameworks for preparing for major exams.
 
   <div class="modal-content">
 
-    <span class="close">&times;</span>
+    <button class="close">×</button>
 
     <h2>Get the Busy Student A-System</h2>
 
@@ -259,7 +267,11 @@ Step-by-step frameworks for preparing for major exams.
     </p>
 
     <!-- Replace with your Kit embed code -->
-    <script async data-uid="4df3b0c47f" src="https://the-student-dad.kit.com/4df3b0c47f/index.js"></script>
+    <script
+  async
+  data-uid="4df3b0c47f"
+  src="https://the-student-dad.kit.com/4df3b0c47f/index.js">
+</script>
 
   </div>
 </div>
