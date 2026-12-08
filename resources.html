@@ -46,14 +46,19 @@ body{
     border-radius:12px;
     width:90%;
     max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
     position:relative;
 }
 
 .close{
     position:absolute;
-    right:20px;
-    top:15px;
-    font-size:28px;
+    top:10px;
+    right:15px;
+    font-size:36px;
+    font-weight:bold;
+    color:#000;
+    z-index:10000;
     cursor:pointer;
 }
 
@@ -257,7 +262,9 @@ Step-by-step frameworks for preparing for major exams.
     <script async data-uid="4df3b0c47f" src="https://the-student-dad.kit.com/4df3b0c47f/index.js"></script>
 
   </div>
-
+<button id="closeModalBtn" class="btn">
+    Close
+</button>
 </div>
 <script>
 
@@ -270,7 +277,10 @@ openBtn.addEventListener('click', function(e){
     modal.style.display = 'flex';
 });
 
-closeBtn.addEventListener('click', function(){
+const closeModalBtn =
+    document.getElementById('closeModalBtn');
+
+closeModalBtn.addEventListener('click', function(){
     modal.style.display = 'none';
 });
 
