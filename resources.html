@@ -27,6 +27,35 @@ body{
     text-align:center;
     padding:80px 20px;
 }
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    width:90%;
+    max-width:500px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:28px;
+    cursor:pointer;
+}
 
 .container{
     width:90%;
@@ -142,6 +171,7 @@ The framework behind consistent success for nontraditional students.
 
 <a
 href="#"
+id="openModal"
 class="btn">
 Get A-System
 </a>
@@ -211,6 +241,25 @@ Step-by-step frameworks for preparing for major exams.
 © 2026 Student Dad
 
 </div>
+<div id="emailModal" class="modal">
 
+  <div class="modal-content">
+
+    <span class="close">&times;</span>
+
+    <h2>Get the Busy Student A-System</h2>
+
+    <p>
+      Enter your email below and I'll send you the guide.
+    </p>
+
+    <!-- Replace with your Kit embed code -->
+    <script async data-uid="YOUR-KIT-ID"
+      src="https://studentdad.kit.com/YOUR-KIT-ID/index.js">
+    </script>
+
+  </div>
+
+</div>
 </body>
 </html>
