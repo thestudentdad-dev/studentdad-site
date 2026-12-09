@@ -140,30 +140,20 @@ button:hover{
 <div class="card">
 <h2>Student Information</h2>
 
-<label>
-Parent Status
-</label>
-
-<select>
-<option>Yes</option>
-<option>No</option>
+<select name="parent_status">
+  <option>Yes</option>
+  <option>No</option>
 </select>
-
-<label>
-Employment Status
-</label>
-
-<select>
-<option>Full Time</option>
-<option>Part Time</option>
-<option>Not Working</option>
+<select name="employment_status">
+  <option>Full Time</option>
+  <option>Part Time</option>
+  <option>Not Working</option>
 </select>
-
 <label>
 Hours Worked Weekly
 </label>
 
-<input type="number" placeholder="40">
+<input type="number" min="0" max="80">
 
 <label>
 School Format
