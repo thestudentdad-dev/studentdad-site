@@ -229,7 +229,10 @@ text-align:left;
 </select>
 
 <label>Hours Available To Study Weekly</label>
-<input type="number" min="1" max="60" placeholder="15">
+<input
+  type="number"
+  name="studyHours"
+  placeholder="15">
 
 </div>
 
@@ -267,8 +270,10 @@ text-align:left;
 
 <h2>Courses & Class Schedule</h2>
 
-<label>Course 1 Name</label>
-<input type="text" placeholder="Biology">
+<input
+  type="text"
+  name="course1"
+  placeholder="Biology">
 
 <label>Course 1 Format</label>
 <select>
@@ -296,8 +301,10 @@ Wednesday 8am-9:15am"></textarea>
 
 <hr style="margin:30px 0;">
 
-<label>Course 2 Name</label>
-<input type="text" placeholder="Statistics">
+<input
+  type="text"
+  name="course2"
+  placeholder="Statistics">
 
 <label>Course 2 Format</label>
 <select>
@@ -535,11 +542,14 @@ document
 
     const formData = new FormData(this);
 
-    const payload = {
-        course1: formData.get("course1"),
-        course2: formData.get("course2"),
-        studyHours: formData.get("studyHours")
-    };
+const payload = {
+  course1: formData.get("course1"),
+  course2: formData.get("course2"),
+  studyHours: formData.get("studyHours")
+};
+
+console.log(payload);
+
 
     const response = await fetch(
       "https://studentdad-os.thestudentdad.workers.dev",
