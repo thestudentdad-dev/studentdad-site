@@ -168,37 +168,117 @@ School Format
 </div>
 
 <div class="card">
-<h2>Courses</h2>
 
-<label>Course 1</label>
+<h2>Semester Information</h2>
+
+<label>Semester Start Date</label>
+<input type="date">
+
+<label>Semester End Date</label>
+<input type="date">
+
+<label>Target GPA</label>
+<select>
+<option>Pass Classes</option>
+<option>3.0+</option>
+<option>3.5+</option>
+<option>4.0</option>
+</select>
+
+<label>Biggest Academic Concern</label>
+<select>
+<option>Time Management</option>
+<option>Retention</option>
+<option>Organization</option>
+<option>Procrastination</option>
+<option>Burnout</option>
+</select>
+
+</div>
+
+
+<div class="card">
+
+<h2>Courses & Class Schedule</h2>
+
+<label>Course 1 Name</label>
 <input type="text" placeholder="Biology">
 
-<label>Difficulty</label>
+<label>Course 1 Format</label>
+<select>
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 1 Difficulty</label>
 <select>
 <option>Easy</option>
 <option>Moderate</option>
 <option>Difficult</option>
 </select>
 
-<label>Course 2</label>
+<label>Course 1 Credit Hours</label>
+<input type="number" min="1" max="6">
+
+<label>Course 1 Schedule</label>
+<textarea rows="3"
+placeholder="Example:
+Monday 8am-9:15am
+Wednesday 8am-9:15am"></textarea>
+
+<hr style="margin:30px 0;">
+
+<label>Course 2 Name</label>
 <input type="text" placeholder="Statistics">
 
-<label>Difficulty</label>
+<label>Course 2 Format</label>
+<select>
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 2 Difficulty</label>
 <select>
 <option>Easy</option>
 <option>Moderate</option>
 <option>Difficult</option>
 </select>
 
-<label>Course 3</label>
+<label>Course 2 Credit Hours</label>
+<input type="number" min="1" max="6">
+
+<label>Course 2 Schedule</label>
+<textarea rows="3"></textarea>
+
+<hr style="margin:30px 0;">
+
+<label>Course 3 Name</label>
 <input type="text" placeholder="Psychology">
 
-<label>Difficulty</label>
+<label>Course 3 Format</label>
+<select>
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 3 Difficulty</label>
 <select>
 <option>Easy</option>
 <option>Moderate</option>
 <option>Difficult</option>
 </select>
+
+<label>Course 3 Credit Hours</label>
+<input type="number" min="1" max="6">
+
+<label>Course 3 Schedule</label>
+<textarea rows="3"></textarea>
 
 </div>
 
@@ -230,6 +310,20 @@ School Format
 
 <div class="card">
 
+<h2>Major Life Commitments</h2>
+
+<label>Family Commitments</label>
+<textarea rows="4"
+placeholder="Kids activities, church, family events, etc."></textarea>
+
+<label>Recurring Weekly Commitments</label>
+<textarea rows="4"
+placeholder="Gym, volunteering, appointments, etc."></textarea>
+
+</div>
+
+<div class="card">
+
 <h2>Preferred Study Methods</h2>
 
 <div class="checkbox-group">
@@ -247,9 +341,37 @@ School Format
 <label><input type="checkbox"> Teaching Concepts</label>
 
 </div>
+</div>
+<div class="card">
+
+<h2>Important Exams</h2>
+
+<textarea rows="6"
+placeholder="Example:
+
+Biology Exam 1 - Sept 15
+
+Statistics Midterm - Oct 3
+
+History Final - Dec 5"></textarea>
 
 </div>
 
+<div class="card">
+
+<h2>Major Assignments</h2>
+
+<textarea rows="6"
+placeholder="Example:
+
+Research Paper - Oct 1
+
+Lab Report - Sept 15
+
+Group Project - Nov 12"></textarea>
+
+</div>
+    
 <div class="card">
 
 <h2>Student Profile Questions</h2>
@@ -328,6 +450,10 @@ Future output will include:
 <li>Exam Preparation Plan</li>
 <li>Recommended Study Methods</li>
 <li>Burnout Risk Analysis</li>
+<li>Assignment Completion Timeline</li>
+<li>Exam Preparation Roadmap</li>
+<li>Recommended Weekly Workload</li>
+<li>Personalized Student Type</li>
 </ul>
 
 </div>
