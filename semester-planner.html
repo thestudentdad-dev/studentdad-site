@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dad OS Planner</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background:#f7f9fc;
+    margin:0;
+    color:#1a202c;
+}
+
+.hero{
+    background:#0f172a;
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.hero h1{
+    margin-bottom:10px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    padding:30px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+h2{
+    margin-top:0;
+    color:#1e3a5f;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border:1px solid #d1d5db;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.checkbox-group{
+    margin-top:10px;
+}
+
+.checkbox-group label{
+    font-weight:normal;
+}
+
+.checkbox-group input{
+    width:auto;
+    margin-right:8px;
+}
+
+button{
+    width:100%;
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:16px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#d97706;
+}
+
+.results{
+    display:none;
+    margin-top:40px;
+}
+
+.placeholder{
+    background:#eef2ff;
+    border-left:5px solid #3b82f6;
+    padding:20px;
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    color:#64748b;
+    padding:40px;
+}
+
+</style>
+
+</head>
+<body>
+
+<section class="hero">
+    <h1>Student Dad OS Planner (Beta)</h1>
+
+    <p>
+        Build a personalized semester game plan based on your
+        schedule, work commitments, study habits, and available time.
+    </p>
+</section>
+
+<div class="container">
+
+<form id="plannerForm">
+
+<div class="card">
+<h2>Student Information</h2>
+
+<label>
+Parent Status
+</label>
+
+<select>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>
+Employment Status
+</label>
+
+<select>
+<option>Full Time</option>
+<option>Part Time</option>
+<option>Not Working</option>
+</select>
+
+<label>
+Hours Worked Weekly
+</label>
+
+<input type="number" placeholder="40">
+
+<label>
+School Format
+</label>
+
+<select>
+<option>Online</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+</div>
+
+<div class="card">
+<h2>Courses</h2>
+
+<label>Course 1</label>
+<input type="text" placeholder="Biology">
+
+<label>Difficulty</label>
+<select>
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+<label>Course 2</label>
+<input type="text" placeholder="Statistics">
+
+<label>Difficulty</label>
+<select>
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+<label>Course 3</label>
+<input type="text" placeholder="Psychology">
+
+<label>Difficulty</label>
+<select>
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+</div>
+
+<div class="card">
+<h2>Study Availability</h2>
+
+<label>Monday</label>
+<input type="text" placeholder="8pm-10pm">
+
+<label>Tuesday</label>
+<input type="text" placeholder="6am-7am, 8pm-10pm">
+
+<label>Wednesday</label>
+<input type="text">
+
+<label>Thursday</label>
+<input type="text">
+
+<label>Friday</label>
+<input type="text">
+
+<label>Saturday</label>
+<input type="text">
+
+<label>Sunday</label>
+<input type="text">
+
+</div>
+
+<div class="card">
+
+<h2>Preferred Study Methods</h2>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox"> Practice Questions</label>
+
+<label><input type="checkbox"> Flashcards</label>
+
+<label><input type="checkbox"> Active Recall</label>
+
+<label><input type="checkbox"> Videos</label>
+
+<label><input type="checkbox"> Reading</label>
+
+<label><input type="checkbox"> Teaching Concepts</label>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Student Profile Questions</h2>
+
+<label>
+Which sounds most like you?
+</label>
+
+<select>
+<option>I always feel behind</option>
+<option>I study a lot but forget information</option>
+<option>I work best under pressure</option>
+<option>I struggle staying organized</option>
+<option>I'm exhausted trying to do everything</option>
+<option>I rely on systems more than motivation</option>
+</select>
+
+<label>
+When you sit down to study:
+</label>
+
+<select>
+<option>I get distracted</option>
+<option>I review things repeatedly</option>
+<option>I wait for urgency</option>
+<option>I don't know where to start</option>
+<option>I'm already tired</option>
+<option>I have a clear plan</option>
+</select>
+
+<label>
+What most hurts your grades?
+</label>
+
+<select>
+<option>Too many responsibilities</option>
+<option>Poor retention</option>
+<option>Procrastination</option>
+<option>Disorganization</option>
+<option>Burnout</option>
+<option>None of these</option>
+</select>
+
+</div>
+
+<button type="submit">
+Build My Semester Plan
+</button>
+
+</form>
+
+<div class="results" id="results">
+
+<div class="card">
+
+<h2>Your Student Dad OS Plan</h2>
+
+<div class="placeholder">
+
+<h3>Coming Soon 🚀</h3>
+
+<p>
+This is where your personalized Student Dad OS
+semester strategy will appear once the AI engine
+is connected.
+</p>
+
+<p>
+Future output will include:
+</p>
+
+<ul>
+<li>Student Type Analysis</li>
+<li>Semester Strategy</li>
+<li>Weekly Study Schedule</li>
+<li>Exam Preparation Plan</li>
+<li>Recommended Study Methods</li>
+<li>Burnout Risk Analysis</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Student Dad © 2026
+
+</div>
+
+<script>
+
+document.getElementById('plannerForm')
+.addEventListener('submit', function(e){
+
+e.preventDefault();
+
+document.getElementById('results')
+.style.display='block';
+
+window.scrollTo({
+top:document.getElementById('results').offsetTop,
+behavior:'smooth'
+});
+
+});
+
+</script>
+
+</body>
+</html>
