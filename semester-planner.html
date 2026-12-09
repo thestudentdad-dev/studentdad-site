@@ -581,7 +581,12 @@ console.log(payload);
       `<div class="card">
          <h2>Your Student Dad OS Plan</h2>
          <div class="placeholder">
-            ${result.plan}
+            document.getElementById("results").innerHTML = `
+<div class="card">
+    <h1>Your Student Dad OS Plan</h1>
+    ${result.plan}
+</div>
+`;
          </div>
        </div>`;
 
