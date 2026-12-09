@@ -133,37 +133,75 @@ button:hover{
     </p>
 </section>
 
+<div class="card">
+
+<h2>How It Works</h2>
+
+<ol>
+<li>Tell us about your schedule.</li>
+<li>Add your courses and major deadlines.</li>
+<li>Answer a few study habit questions.</li>
+<li>Receive a personalized Student Dad OS semester strategy.</li>
+</ol>
+
+</div>
+
 <div class="container">
 
 <form id="plannerForm">
 
 <div class="card">
+
 <h2>Student Information</h2>
 
+<label>Parent Status</label>
 <select name="parent_status">
+  <option>Select One</option>
   <option>Yes</option>
   <option>No</option>
 </select>
+
+<label>Employment Status</label>
 <select name="employment_status">
+  <option>Select One</option>
   <option>Full Time</option>
   <option>Part Time</option>
   <option>Not Working</option>
 </select>
-<label>
-Hours Worked Weekly
-</label>
 
-<input type="number" min="0" max="80">
+<label>Hours Worked Weekly</label>
+<input type="number" min="0" max="80" placeholder="40">
 
-<label>
-School Format
-</label>
-
+<label>School Format</label>
 <select>
-<option>Online</option>
-<option>In Person</option>
-<option>Hybrid</option>
+  <option>Select One</option>
+  <option>Online</option>
+  <option>In Person</option>
+  <option>Hybrid</option>
 </select>
+
+<label>Do You Have Children?</label>
+<select>
+  <option>Select One</option>
+  <option>Yes</option>
+  <option>No</option>
+</select>
+
+<label>How Many Children?</label>
+<input type="number" min="0" max="10">
+
+<label>Preferred Study Window</label>
+<select>
+  <option>Early Morning (5am-8am)</option>
+  <option>Morning (8am-Noon)</option>
+  <option>Afternoon (Noon-5pm)</option>
+  <option>Evening (5pm-9pm)</option>
+  <option>Late Night (9pm+)</option>
+  <option>Mixed</option>
+</select>
+
+<label>Hours Available To Study Weekly</label>
+<input type="number" min="1" max="60" placeholder="15">
 
 </div>
 
