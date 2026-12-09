@@ -558,40 +558,30 @@ const payload = {
 
 console.log(payload);
 
-    document.getElementById("results").innerHTML =
-`
-<div class="card">
-    <h2>Building Your Student Dad OS Plan...</h2>
-</div>
-`;
     const response = await fetch(
-      "https://studentdad-os.thestudentdad.workers.dev",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      }
-    );
+  "https://studentdad-os.thestudentdad.workers.dev",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  }
+);
 
-    const result = await response.json();
+const result = await response.json();
 
-    document.getElementById("results").innerHTML =
-      `<div class="card">
-         <h2>Your Student Dad OS Plan</h2>
-         <div class="placeholder">
-            document.getElementById("results").innerHTML = `
+document.getElementById("results").innerHTML = `
 <div class="card">
-    <h1>Your Student Dad OS Plan</h1>
-    ${result.plan}
+    <h2>Your Student Dad OS Plan</h2>
+    <div class="placeholder">
+        ${result.plan}
+    </div>
 </div>
 `;
-         </div>
-       </div>`;
 
-    document.getElementById('results')
-      .style.display='block';
+document.getElementById("results")
+.style.display = "block";
 });
 </script>
 
