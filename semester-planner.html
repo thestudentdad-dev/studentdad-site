@@ -539,6 +539,14 @@ document
 .addEventListener('submit', async function(e){
 
     e.preventDefault();
+    document.getElementById("results").style.display = "block";
+
+document.getElementById("results").innerHTML = `
+<div class="card">
+    <h2>Building Your Student Dad OS Plan...</h2>
+    <p>Analyzing your courses and creating your personalized semester strategy.</p>
+</div>
+`;
 
     const formData = new FormData(this);
 
