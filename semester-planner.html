@@ -566,9 +566,32 @@ document.getElementById("results").innerHTML = `
     const formData = new FormData(this);
 
 const payload = {
+  parentStatus: formData.get("parentStatus"),
+  employmentStatus: formData.get("employmentStatus"),
+  hoursWorked: formData.get("hoursWorked"),
+  schoolFormat: formData.get("schoolFormat"),
+  childrenCount: formData.get("childrenCount"),
+  studyWindow: formData.get("studyWindow"),
+
+  studyHours: formData.get("studyHours"),
+
+  targetGPA: formData.get("targetGPA"),
+  academicConcern: formData.get("academicConcern"),
+
   course1: formData.get("course1"),
+  course1Difficulty: formData.get("course1Difficulty"),
+
   course2: formData.get("course2"),
-  studyHours: formData.get("studyHours")
+  course2Difficulty: formData.get("course2Difficulty"),
+
+  course3: formData.get("course3"),
+  course3Difficulty: formData.get("course3Difficulty"),
+
+  familyCommitments: formData.get("familyCommitments"),
+  weeklyCommitments: formData.get("weeklyCommitments"),
+
+  importantExams: formData.get("importantExams"),
+  majorAssignments: formData.get("majorAssignments")
 };
 
 console.log(payload);
