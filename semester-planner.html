@@ -550,7 +550,12 @@ const payload = {
 
 console.log(payload);
 
-
+    document.getElementById("results").innerHTML =
+`
+<div class="card">
+    <h2>Building Your Student Dad OS Plan...</h2>
+</div>
+`;
     const response = await fetch(
       "https://studentdad-os.thestudentdad.workers.dev",
       {
