@@ -64,7 +64,24 @@ body{
     margin-bottom:25px;
     box-shadow:0 4px 12px rgba(0,0,0,.08);
 }
+.checkbox-group label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:normal;
+    margin-bottom:12px;
+}
 
+.checkbox-group input{
+    width:auto;
+    margin:0;
+}
+
+.required {
+    color: #dc2626;
+    font-weight: bold;
+}
+    
 h2{
     margin-top:0;
     color:#1e3a5f;
@@ -242,7 +259,10 @@ text-align:left;
   min="0"
   max="10">
 
-<label>When can you realistically study? (Select all that apply)</label>
+<label>
+  When Can You Realistically Study? (Select all that apply)
+  <span class="required">*</span>
+</label>
 <div class="checkbox-group">
 
 <label>
@@ -282,7 +302,12 @@ text-align:left;
 
 </div>
     
-<label>Hours Available To Study Weekly</label><input
+<label>
+  Hours Available To Study Weekly
+  <span class="required">*</span>
+</label>
+
+<input
   type="number"
   name="studyHours"
   placeholder="15"
@@ -327,7 +352,10 @@ text-align:left;
 
 <h2>Courses & Class Schedule</h2>
 
-<label>Course 1 Name</label>
+<label>
+  Course 1 Name
+  <span class="required">*</span>
+</label>
 <input
   type="text"
   name="course1"
