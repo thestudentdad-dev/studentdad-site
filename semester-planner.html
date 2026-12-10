@@ -243,21 +243,16 @@ text-align:left;
   max="10">
 
 <label>Preferred Study Window</label>
-<select name="studyWindow">
-  <option>Select One</option>  
-  <option>Early Morning (5am-8am)</option>
-  <option>Morning (8am-Noon)</option>
-  <option>Afternoon (Noon-5pm)</option>
-  <option>Evening (5pm-9pm)</option>
-  <option>Late Night (9pm+)</option>
-  <option>Mixed</option>
-</select>
-
-<label>Hours Available To Study Weekly</label>
-<input
+<label><input type="checkbox" name="studyWindow" value="Early Morning">Early Morning (5am-8am)</label>
+<label><input type="checkbox" name="studyWindow" value="Morning">Morning (8am-Noon)</label>
+<label><input type="checkbox" name="studyWindow" value="Afternoon">Afternoon (Noon-5pm)</label>
+<label><input type="checkbox" name="studyWindow" value="Evening">Evening (5pm-9pm)</label>
+<label><input type="checkbox" name="studyWindow" value="Late Night">Late Night (9pm+)</label>
+<label>Hours Available To Study Weekly</label><input
   type="number"
   name="studyHours"
-  placeholder="15">
+  placeholder="15"
+  required>
 
 </div>
 
@@ -299,7 +294,11 @@ text-align:left;
 <h2>Courses & Class Schedule</h2>
 
 <label>Course 1 Name</label>
-<input type="text" name="course1" placeholder="Biology">
+<input
+  type="text"
+  name="course1"
+  placeholder="Biology"
+  required>
 
 <label>Course 1 Format</label>
 <select name="course1Format">
@@ -587,7 +586,17 @@ document
 
     e.preventDefault();
     document.getElementById("results").style.display = "block";
+const studyWindows =
+  document.querySelectorAll(
+    'input[name="studyWindow"]:checked'
+  );
 
+if (studyWindows.length === 0) {
+  alert(
+    "Please select at least one preferred study window."
+  );
+  return;
+}
 document.getElementById("results").innerHTML = `
 <div class="card">
     <h2>Building Your Student Dad OS Plan...</h2>
