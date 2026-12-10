@@ -242,12 +242,46 @@ text-align:left;
   min="0"
   max="10">
 
-<label>Preferred Study Window</label>
-<label><input type="checkbox" name="studyWindow" value="Early Morning">Early Morning (5am-8am)</label>
-<label><input type="checkbox" name="studyWindow" value="Morning">Morning (8am-Noon)</label>
-<label><input type="checkbox" name="studyWindow" value="Afternoon">Afternoon (Noon-5pm)</label>
-<label><input type="checkbox" name="studyWindow" value="Evening">Evening (5pm-9pm)</label>
-<label><input type="checkbox" name="studyWindow" value="Late Night">Late Night (9pm+)</label>
+<label>When can you realistically study? (Select all that apply)</label>
+<div class="checkbox-group">
+
+<label>
+  <input type="checkbox"
+         name="studyWindow"
+         value="Early Morning">
+  Early Morning (5am-8am)
+</label>
+
+<label>
+  <input type="checkbox"
+         name="studyWindow"
+         value="Morning">
+  Morning (8am-Noon)
+</label>
+
+<label>
+  <input type="checkbox"
+         name="studyWindow"
+         value="Afternoon">
+  Afternoon (Noon-5pm)
+</label>
+
+<label>
+  <input type="checkbox"
+         name="studyWindow"
+         value="Evening">
+  Evening (5pm-9pm)
+</label>
+
+<label>
+  <input type="checkbox"
+         name="studyWindow"
+         value="Late Night">
+  Late Night (9pm+)
+</label>
+
+</div>
+    
 <label>Hours Available To Study Weekly</label><input
   type="number"
   name="studyHours"
