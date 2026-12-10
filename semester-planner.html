@@ -647,6 +647,9 @@ document
 .addEventListener('submit', async function(e){
 
     e.preventDefault();
+    console.log(
+  JSON.stringify(payload, null, 2)
+);
     document.getElementById("results").style.display = "block";
 const studyWindows =
   document.querySelectorAll(
@@ -669,6 +672,9 @@ document.getElementById("results").innerHTML = `
     const formData = new FormData(this);
 
 const payload = Object.fromEntries(formData.entries());
+
+payload.studyWindow =
+  formData.getAll("studyWindow");
 
 console.log(payload);
     const response = await fetch(
@@ -696,9 +702,7 @@ document.getElementById("results").innerHTML = `
 document.getElementById("results")
 .style.display = "block";
 });
-console.log(
-  JSON.stringify(payload, null, 2)
-);
+
 </script>
 
 </body>
