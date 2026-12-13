@@ -27,29 +27,6 @@ body{
     text-align:center;
     padding:80px 20px;
 }
-.modal{
-    display:none;
-    position:fixed;
-    z-index:9999;
-    left:0;
-    top:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.6);
-    justify-content:center;
-    align-items:center;
-}
-
-.modal-content{
-    background:white;
-    padding:60px 40px 40px 40px;
-    border-radius:12px;
-    width:90%;
-    max-width:500px;
-    max-height:90vh;
-    overflow-y:auto;
-    position:relative;
-}
 
 .close{
     position:fixed;
@@ -196,9 +173,9 @@ The framework behind consistent success for nontraditional students.
 </p>
 
 <a
-href="#"
-id="openModal"
-class="btn">
+href="javascript:void(0)"
+class="btn ml-onclick-form"
+onclick="ml('show', 'EoAGaU', true)">
 Get A-System
 </a>
 
@@ -267,47 +244,21 @@ Step-by-step frameworks for preparing for major exams.
 © 2026 Student Dad
 
 </div>
-<div id="emailModal" class="modal">
-
-  <div class="modal-content">
-
-    <button class="close">×</button>
-
-    <h2>Get the Busy Student A-System</h2>
-
-    <p>
-      Enter your email below and I'll send you the guide.
-    </p>
-
-    <!-- Replace with your Kit embed code -->
-    <script
-  async
-  data-uid="4df3b0c47f"
-  src="https://the-student-dad.kit.com/4df3b0c47f/index.js">
-</script>
-
-  </div>
-</div>
+<!-- MailerLite Universal -->
 <script>
+(function(w,d,e,u,f,l,n){
+  w[f]=w[f]||function(){
+    (w[f].q=w[f].q||[]).push(arguments);
+  };
+  l=d.createElement(e);
+  l.async=1;
+  l.src=u;
+  n=d.getElementsByTagName(e)[0];
+  n.parentNode.insertBefore(l,n);
+})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
 
-const modal = document.getElementById('emailModal');
-const openBtn = document.getElementById('openModal');
-const closeBtn = document.querySelector('.close');
-
-openBtn.addEventListener('click', function(e){
-    e.preventDefault();
-    modal.style.display = 'flex';
-});
-closeBtn.addEventListener('click', function(){
-    modal.style.display = 'none';
-});
-
-window.addEventListener('click', function(e){
-    if(e.target === modal){
-        modal.style.display = 'none';
-    }
-});
-
+ml('account', '2864080');
 </script>
+<!-- End MailerLite Universal -->
 </body>
 </html>
