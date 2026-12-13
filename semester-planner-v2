@@ -580,7 +580,7 @@ Group Project - Nov 12"></textarea>
 Which sounds most like you?
 </label>
 
-<select>
+<select name="studentBehavior">
 <option>Select One</option>    
 <option>I always feel behind</option>
 <option>I study a lot but forget information</option>
@@ -594,7 +594,7 @@ Which sounds most like you?
 When you sit down to study:
 </label>
 
-<select>
+<select name="studyApproach">
 <option>Select One</option>    
 <option>I get distracted</option>
 <option>I review things repeatedly</option>
@@ -608,7 +608,7 @@ When you sit down to study:
 What most hurts your grades?
 </label>
 
-<select>
+<select name="gradeObstacle">
 <option>Select One</option>    
 <option>Too many responsibilities</option>
 <option>Poor retention</option>
@@ -691,6 +691,7 @@ document.getElementById("results").innerHTML = `
 const formData = new FormData(this);
 
 const payload = Object.fromEntries(formData.entries());
+payload.plannerType = "quick";
 
 payload.studyWindow =
     formData.getAll("studyWindow").join(", ");
