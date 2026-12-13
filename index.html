@@ -179,28 +179,6 @@ footer{
     color:#64748b;
 }
 
-.modal{
-    display:none;
-    position:fixed;
-    z-index:9999;
-    left:0;
-    top:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.8);
-    overflow:auto;
-}
-
-.modal-content{
-    background:white;
-    margin:5% auto;
-    padding:35px;
-    width:95%;
-    max-width:850px;
-    border-radius:16px;
-    position:relative;
-}
-
 .close{
     position:absolute;
     right:20px;
@@ -212,19 +190,6 @@ footer{
 
 .close:hover{
     color:black;
-}
-
-.modal-header{
-    text-align:center;
-    margin-bottom:25px;
-}
-
-.modal-header h2{
-    margin-bottom:10px;
-}
-
-.modal-header p{
-    color:#64748b;
 }
 
 @media(max-width:768px){
@@ -310,10 +275,13 @@ footer{
 
                 <div class="button-group">
 
-                    <a href="https://tally.so/r/8NKd0z"
-                       class="btn btn-primary">
-                       🎯 Take the Student Success Assessment
-                    </a>
+                    <a
+  href="javascript:void(0)"
+  class="btn btn-primary ml-onclick-form"
+  onclick="ml('show', 'EoAGaU', true)"
+>
+  📚 Get the Busy Student A-System
+</a>
 
                     <a href="semester-planner.html"
                        class="btn btn-secondary">
@@ -407,9 +375,13 @@ available study time, and preferred study windows.
 <p>
 A practical framework for balancing school, work, and life.
 </p>
-<button class="btn btn-primary" onclick="openModal()">
-Get Framework
-</button>
+<a
+  href="javascript:void(0)"
+  class="btn btn-primary ml-onclick-form"
+  onclick="ml('show', 'EoAGaU', true)"
+>
+  Get Framework
+</a>
 </div>
 <div class="card">
 
@@ -548,56 +520,22 @@ Take The Assessment
 <p>© 2026 Student Dad</p>
 
 </footer>
-
-<!-- KIT MODAL -->
-
-<div id="kitModal" class="modal">
-
-<div class="modal-content">
-
-<span class="close" onclick="closeModal()">&times;</span>
-
-<div class="modal-header">
-
-<h2>📚 Get the Busy Student A-System</h2>
-
-<p>
-Learn how working adults earn better grades without studying all day.
-</p>
-
-</div>
-
-<script
-async
-data-uid="4df3b0c47f"
-src="https://the-student-dad.kit.com/4df3b0c47f/index.js">
-</script>
-
-</div>
-
-</div>
-
+<!-- MailerLite Universal -->
 <script>
+(function(w,d,e,u,f,l,n){
+  w[f]=w[f]||function(){
+    (w[f].q=w[f].q||[]).push(arguments);
+  };
+  l=d.createElement(e);
+  l.async=1;
+  l.src=u;
+  n=d.getElementsByTagName(e)[0];
+  n.parentNode.insertBefore(l,n);
+})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
 
-function openModal() {
-    document.getElementById('kitModal').style.display = 'block';
-}
-
-function closeModal() {
-    document.getElementById('kitModal').style.display = 'none';
-}
-
-window.onclick = function(event) {
-
-    var modal = document.getElementById('kitModal');
-
-    if(event.target == modal){
-        modal.style.display = 'none';
-    }
-
-}
-
+ml('account', '2864080');
 </script>
+<!-- End MailerLite Universal -->
 
 </body>
 </html>
