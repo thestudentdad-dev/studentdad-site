@@ -654,7 +654,40 @@ The completed version of this tool will generate:
 </div>
 
 </div>
+<div id="emailGate" style="display:none; margin-top:40px;">
 
+  <div class="card">
+
+    <h2>Unlock Your Complete Student Success Blueprint</h2>
+
+    <p>
+      Get a personalized analysis including:
+    </p>
+
+    <ul>
+      <li>Student Type Analysis</li>
+      <li>A-System Score</li>
+      <li>Burnout Risk Assessment</li>
+      <li>Course-by-Course Strategy</li>
+      <li>30-Day Action Plan</li>
+    </ul>
+
+    <input
+      type="email"
+      id="emailInput"
+      placeholder="Enter your email"
+    >
+
+    <button
+      id="generateFullReport"
+      type="button"
+    >
+      Unlock Full Blueprint
+    </button>
+
+  </div>
+
+</div>
 </div>
 
 <div class="footer">
@@ -691,6 +724,9 @@ document.getElementById("results").innerHTML = `
 const formData = new FormData(this);
 
 const payload = Object.fromEntries(formData.entries());
+
+window.studentData = payload;
+
 payload.plannerType = "quick";
 
 payload.studyWindow =
@@ -710,17 +746,30 @@ body: JSON.stringify(payload)
 
 const result = await response.json();
 
-document.getElementById("results").innerHTML = `
-<div class="card">
-   <h2>Your Student Dad OS Plan</h2>
-   <div class="placeholder">
-       ${result.plan}
-   </div>
-</div>
-`;
-
 document.getElementById("results")
 .style.display = "block";
+
+document.getElementById("emailGate")
+.style.display = "block";
+
+});
+
+document
+.getElementById("generateFullReport")
+.addEventListener("click", async () => {
+
+    const email =
+        document.getElementById("emailInput").value;
+
+    if (!email) {
+        alert("Please enter an email address.");
+        return;
+    }
+
+    alert(
+        "Email captured successfully. Full blueprint coming next."
+    );
+
 });
 
 </script>
