@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dad OS Planner</title>
+
+<style>
+.placeholder h2 {
+color: #1e3a5f;
+margin-top: 25px;
+}
+
+.placeholder ul {
+padding-left: 20px;
+}
+
+.placeholder li {
+margin-bottom: 10px;
+}
+
+.placeholder p {
+line-height: 1.7;
+}
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+background:#f7f9fc;
+margin:0;
+color:#1a202c;
+}
+.nav{
+    background:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+
+.nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:#1e3a5f;
+    font-weight:600;
+}
+
+.nav a:hover{
+    color:#f59e0b;
+}
+.hero{
+background:#0f172a;
+color:white;
+padding:60px 20px;
+text-align:center;
+}
+
+.hero h1{
+margin-bottom:10px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+line-height:1.6;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:40px auto;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:30px;
+margin-bottom:25px;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.checkbox-group label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.checkbox-group input{
+    width:auto;
+    margin:0;
+}
+
+.required {
+    color: #dc2626;
+    font-weight: bold;
+}
+    
+h2{
+margin-top:0;
+color:#1e3a5f;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:600;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:1px solid #d1d5db;
+border-radius:8px;
+font-size:16px;
+}
+
+.checkbox-group{
+margin-top:10px;
+}
+
+.checkbox-group label{
+font-weight:normal;
+}
+
+.checkbox-group input{
+width:auto;
+margin-right:8px;
+}
+
+button{
+width:100%;
+background:#f59e0b;
+color:white;
+border:none;
+padding:16px;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#d97706;
+}
+
+.results{
+display:none;
+margin-top:40px;
+}
+
+.placeholder{
+background:#eef2ff;
+border-left:5px solid #3b82f6;
+padding:20px;
+border-radius:10px;
+}
+
+.footer{
+text-align:center;
+color:#64748b;
+padding:40px;
+}
+
+</style>
+
+</head>
+<body>
+<div class="nav">
+  <a href="index.html">Home</a>
+  <a href="resources.html">Resources</a>
+  <a href="student-types.html">Student Types</a>
+  <a href="https://tally.so/r/8NKd0z">Assessment</a>
+</div>
+<section class="hero">
+<h1>Student Dad Semester Planner</h1>
+
+<p>
+Build a personalized semester game plan based on your
+schedule, work commitments, study habits, and available time.
+</p>
+</section>
+
+<div class="card" style="text-align:center;">
+
+<h2>How It Works</h2>
+
+<p style="
+max-width:700px;
+margin:0 auto 25px auto;
+line-height:1.8;
+font-size:18px;
+">
+
+Complete a short questionnaire about your courses,
+work schedule, family commitments, and study habits.
+
+The Student Dad OS Planner will build a personalized
+semester strategy designed around your real-life responsibilities.
+
+</p>
+
+<div style="
+max-width:500px;
+margin:0 auto;
+text-align:left;
+">
+
+<p>✅ Personalized Student Type Analysis</p>
+
+<p>✅ Weekly Study Schedule</p>
+
+<p>✅ Assignment Timeline</p>
+
+<p>✅ Exam Preparation Roadmap</p>
+
+<p>✅ Burnout Risk Assessment</p>
+
+<p>✅ Study Method Recommendations</p>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<form id="plannerForm">
+
+<div class="card">
+
+<h2>Student Information</h2>
+
+<label>Parent Status</label>
+<select name="parentStatus">
+<option>Select One</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>Employment Status</label>
+<select name="employmentStatus">
+<option>Select One</option>
+<option>Full Time</option>
+<option>Part Time</option>
+<option>Not Working</option>
+</select>
+
+<label>Hours Worked Weekly</label>
+<input
+type="number"
+name="hoursWorked"
+min="0"
+max="80"
+placeholder="40">
+
+<label>School Format</label>
+<select name="schoolFormat">
+<option>Select One</option>
+<option>Online</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Do You Have Children?</label>
+<select name="hasChildren">
+<option>Select One</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+
+<label>How Many Children?</label>
+<input
+type="number"
+name="childrenCount"
+min="0"
+max="10">
+
+<label>
+  When Can You Realistically Study? (Select all that apply)
+  <span class="required">*</span>
+</label>
+<div class="checkbox-group">
+
+<label>
+<input type="checkbox"
+name="studyWindow"
+value="Early Morning">
+Early Morning (5am-8am)
+</label>
+
+<label>
+<input type="checkbox"
+name="studyWindow"
+value="Morning">
+Morning (8am-Noon)
+</label>
+
+<label>
+<input type="checkbox"
+name="studyWindow"
+value="Afternoon">
+Afternoon (Noon-5pm)
+</label>
+
+<label>
+<input type="checkbox"
+name="studyWindow"
+value="Evening">
+Evening (5pm-9pm)
+</label>
+
+<label>
+<input type="checkbox"
+name="studyWindow"
+value="Late Night">
+Late Night (9pm+)
+</label>
+
+</div>
+
+<label>
+  Hours Available To Study Weekly
+  <span class="required">*</span>
+</label>
+
+<input
+type="number"
+name="studyHours"
+placeholder="15"
+required>
+
+</div>
+
+<div class="card">
+
+<h2>Semester Information</h2>
+
+<label>Semester Start Date</label>
+<input type="date" name="semesterStart">
+
+<label>Semester End Date</label>
+<input type="date" name="semesterEnd">
+
+<label>Target GPA</label>
+<select name="targetGPA">
+<option>Select One</option>    
+<option>Pass Classes</option>
+<option>3.0+</option>
+<option>3.5+</option>
+<option>4.0</option>
+</select>
+
+<label>Biggest Academic Concern</label>
+<select name="academicConcern">
+<option>Select One</option>    
+<option>Time Management</option>
+<option>Retention</option>
+<option>Organization</option>
+<option>Procrastination</option>
+<option>Burnout</option>
+</select>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Courses & Class Schedule</h2>
+
+<label>Course 1 Name</label>
+<label>
+  Course 1 Name
+  <span class="required">*</span>
+</label>
+<input
+type="text"
+name="course1"
+placeholder="Biology"
+required>
+
+<label>Course 1 Format</label>
+<select name="course1Format">
+<option value="">Select Format</option>  
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 1 Difficulty</label>
+<select name="course1Difficulty">
+<option value="">Select Difficulty</option>  
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+<label>Course 1 Credit Hours</label>
+<input type="number" name="course1Credits" min="1" max="6">
+
+<label>Course 1 Schedule</label>
+<textarea name="course1Schedule" rows="3"></textarea>
+
+<hr style="margin:30px 0;">
+
+<label>Course 2 Name</label>
+<input type="text" name="course2" placeholder="Statistics">
+
+<label>Course 2 Format</label>
+<select name="course2Format">
+<option value="">Select Format</option>  
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 2 Difficulty</label>
+<select name="course2Difficulty">
+<option value="">Select Difficulty</option>   
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+<label>Course 2 Credit Hours</label>
+<input type="number" name="course2Credits" min="1" max="6">
+
+<label>Course 2 Schedule</label>
+<textarea name="course2Schedule" rows="3"></textarea>
+
+<hr style="margin:30px 0;">
+
+<label>Course 3 Name</label>
+<input type="text" name="course3" placeholder="Psychology">
+
+<label>Course 3 Format</label>
+<select name="course3Format">
+<option value="">Select Format</option>  
+<option>Online Async</option>
+<option>Online Live</option>
+<option>In Person</option>
+<option>Hybrid</option>
+</select>
+
+<label>Course 3 Difficulty</label>
+<select name="course3Difficulty">
+<option value="">Select Difficulty</option>   
+<option>Easy</option>
+<option>Moderate</option>
+<option>Difficult</option>
+</select>
+
+<label>Course 3 Credit Hours</label>
+<input type="number" name="course3Credits" min="1" max="6">
+
+<label>Course 3 Schedule</label>
+<textarea name="course3Schedule" rows="3"></textarea>
+
+</div>
+
+<div class="card">
+<h2>Study Availability</h2>
+
+<label>Monday</label>
+<input type="text" name="mondayAvailability" placeholder="8pm-10pm">
+
+<label>Tuesday</label>
+<input type="text" name="tuesdayAvailability" placeholder="6am-7am, 8pm-10pm">
+
+<label>Wednesday</label>
+<input type="text" name="wednesdayAvailability">
+
+<label>Thursday</label>
+<input type="text" name="thursdayAvailability">
+
+<label>Friday</label>
+<input type="text" name="fridayAvailability">
+
+<label>Saturday</label>
+<input type="text" name="saturdayAvailability">
+
+<label>Sunday</label>
+<input type="text" name="sundayAvailability">
+
+</div>
+
+<div class="card">
+
+<h2>Major Life Commitments</h2>
+
+<label>Family Commitments</label>
+<textarea name="familyCommitments" rows="4"
+placeholder="Kids activities, church, family events, etc."></textarea>
+
+<label>Recurring Weekly Commitments</label>
+<textarea name="weeklyCommitments" rows="4"
+placeholder="Gym, volunteering, appointments, etc."></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>Preferred Study Methods</h2>
+
+<div class="checkbox-group">
+
+<label>
+<input type="checkbox" name="studyMethods" value="Practice Questions">
+Practice Questions
+</label>
+
+<label>
+<input type="checkbox" name="studyMethods" value="Flashcards">
+Flashcards
+</label>
+
+<label>
+<input type="checkbox" name="studyMethods" value="Active Recall">
+Active Recall
+</label>
+
+<label>
+<input type="checkbox" name="studyMethods" value="Videos">
+Videos
+</label>
+
+<label>
+<input type="checkbox" name="studyMethods" value="Reading">
+Reading
+</label>
+
+<label>
+<input type="checkbox" name="studyMethods" value="Teaching Concepts">
+Teaching Concepts
+</label>
+</div>
+</div>
+<div class="card">
+
+<h2>Important Exams</h2>
+
+<textarea name="importantExams" rows="6"
+placeholder="Example:
+
+Biology Exam 1 - Sept 15
+
+Statistics Midterm - Oct 3
+
+History Final - Dec 5"></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>Major Assignments</h2>
+
+<textarea name="majorAssignments" rows="6"
+placeholder="Example:
+
+Research Paper - Oct 1
+
+Lab Report - Sept 15
+
+Group Project - Nov 12"></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>Student Profile Questions</h2>
+
+<label>
+Which sounds most like you?
+</label>
+
+<select>
+<option>Select One</option>    
+<option>I always feel behind</option>
+<option>I study a lot but forget information</option>
+<option>I work best under pressure</option>
+<option>I struggle staying organized</option>
+<option>I'm exhausted trying to do everything</option>
+<option>I rely on systems more than motivation</option>
+</select>
+
+<label>
+When you sit down to study:
+</label>
+
+<select>
+<option>Select One</option>    
+<option>I get distracted</option>
+<option>I review things repeatedly</option>
+<option>I wait for urgency</option>
+<option>I don't know where to start</option>
+<option>I'm already tired</option>
+<option>I have a clear plan</option>
+</select>
+
+<label>
+What most hurts your grades?
+</label>
+
+<select>
+<option>Select One</option>    
+<option>Too many responsibilities</option>
+<option>Poor retention</option>
+<option>Procrastination</option>
+<option>Disorganization</option>
+<option>Burnout</option>
+<option>None of these</option>
+</select>
+
+</div>
+
+<button type="submit">
+Build My Semester Plan
+</button>
+
+</form>
+
+<div class="results" id="results">
+
+<div class="card">
+
+<h2>Your Student Dad OS Plan</h2>
+
+<div class="placeholder">
+
+<h3>Your Future Student Dad OS Report</h3>
+
+<p>
+The completed version of this tool will generate:
+</p>
+
+<ul>
+<li>Personalized Student Type</li>
+<li>Semester Success Strategy</li>
+<li>Weekly Study Schedule</li>
+<li>Assignment Completion Timeline</li>
+<li>Exam Preparation Roadmap</li>
+<li>Burnout Risk Assessment</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Student Dad © 2026
+
+</div>
+
+<script>
+document
+.getElementById('plannerForm')
+.addEventListener('submit', async function(e){
+
+e.preventDefault();
+document.getElementById("results").style.display = "block";
+const studyWindows =
+document.querySelectorAll(
+'input[name="studyWindow"]:checked'
+);
+
+if (studyWindows.length === 0) {
+alert(
+"Please select at least one preferred study window."
+);
+return;
+}
+document.getElementById("results").innerHTML = `
+<div class="card">
+   <h2>Building Your Student Dad OS Plan...</h2>
+   <p>Analyzing your courses and creating your personalized semester strategy.</p>
+</div>
+`;
+
+const formData = new FormData(this);
+
+const payload = Object.fromEntries(formData.entries());
+
+payload.studyWindow =
+    formData.getAll("studyWindow").join(", ");
+
+console.log(payload);
+const response = await fetch(
+"https://studentdad-os.thestudentdad.workers.dev",
+{
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(payload)
+}
+);
+
+const result = await response.json();
+
+document.getElementById("results").innerHTML = `
+<div class="card">
+   <h2>Your Student Dad OS Plan</h2>
+   <div class="placeholder">
+       ${result.plan}
+   </div>
+</div>
+`;
+
+document.getElementById("results")
+.style.display = "block";
+});
+
+</script>
+
+</body>
+</html>
