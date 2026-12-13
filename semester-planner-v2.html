@@ -746,6 +746,15 @@ body: JSON.stringify(payload)
 
 const result = await response.json();
 
+document.getElementById("results").innerHTML = `
+<div class="card">
+   <h2>Your Student Dad OS Plan</h2>
+   <div class="placeholder">
+       ${result.plan}
+   </div>
+</div>
+`;
+
 document.getElementById("results")
 .style.display = "block";
 
