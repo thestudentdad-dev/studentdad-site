@@ -270,19 +270,17 @@ placeholder="40">
 <option>Hybrid</option>
 </select>
 
-<label>Do You Have Children?</label>
-<select name="hasChildren">
-<option>Select One</option>
-<option>Yes</option>
-<option>No</option>
+<label for="children">Do You Have Children?</label>
+<select id="children" name="children">
+    <option value="">Select One</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
 </select>
 
-<label>How Many Children?</label>
-<input
-type="number"
-name="childrenCount"
-min="0"
-max="10">
+<div id="childrenCountContainer" style="display:none;">
+    <label for="childrenCount">How Many Children?</label>
+    <input type="number" id="childrenCount" name="childrenCount" min="1">
+</div>
 
 <label>
   When Can You Realistically Study? (Select all that apply)
@@ -828,6 +826,29 @@ document.getElementById("results").innerHTML = `
 });
 
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const childrenSelect = document.getElementById("children");
+    const childrenCountContainer = document.getElementById("childrenCountContainer");
+    const childrenCountInput = document.getElementById("childrenCount");
+
+    function toggleChildrenCount() {
+        if (childrenSelect.value === "Yes") {
+            childrenCountContainer.style.display = "block";
+            childrenCountInput.required = true;
+        } else {
+            childrenCountContainer.style.display = "none";
+            childrenCountInput.required = false;
+            childrenCountInput.value = "";
+        }
+    }
+
+    childrenSelect.addEventListener("change", toggleChildrenCount);
+
+    // Run on page load
+    toggleChildrenCount();
+});
+</script>
 </body>
 </html>
