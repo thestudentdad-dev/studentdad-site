@@ -66,13 +66,76 @@ max-width:700px;
 margin:auto;
 line-height:1.6;
 }
+@media print {
 
+    body * {
+        visibility: hidden;
+    }
+
+    #results,
+    #results * {
+        visibility: visible;
+    }
+
+    #results {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .nav,
+    .hero,
+    form,
+    #emailGate,
+    #downloadPdfBtn,
+    .footer {
+        display: none !important;
+    }
+
+}
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: none;
+    }
+
+    .placeholder {
+        background: white;
+        border-left: none;
+        padding: 0;
+    }
+}
 .container{
 width:90%;
 max-width:900px;
 margin:40px auto;
 }
+.planner-success-message{
+    background:#ecfdf5;
+    border:2px solid #10b981;
+    color:#065f46;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    text-align:center;
+}
 
+.planner-success-message h3{
+    margin-top:0;
+    margin-bottom:10px;
+    color:#1e3a8a;
+}
+
+.planner-success-message p{
+    margin:8px 0;
+    line-height:1.5;
+}
 .card{
 background:white;
 border-radius:12px;
@@ -235,21 +298,6 @@ text-align:left;
 
 <h2>Student Information</h2>
 
-<label>Parent Status</label>
-<select name="parentStatus">
-<option>Select One</option>
-<option>Yes</option>
-<option>No</option>
-</select>
-
-<label>Employment Status</label>
-<select name="employmentStatus">
-<option>Select One</option>
-<option>Full Time</option>
-<option>Part Time</option>
-<option>Not Working</option>
-</select>
-
 <label>Hours Worked Weekly</label>
 <input
 type="number"
@@ -266,19 +314,17 @@ placeholder="40">
 <option>Hybrid</option>
 </select>
 
-<label>Do You Have Children?</label>
-<select name="hasChildren">
-<option>Select One</option>
-<option>Yes</option>
-<option>No</option>
+<label for="children">Do You Have Children?</label>
+<select id="children" name="children">
+    <option value="">Select One</option>
+    <option value="Yes">Yes</option>
+    <option value="No">No</option>
 </select>
 
-<label>How Many Children?</label>
-<input
-type="number"
-name="childrenCount"
-min="0"
-max="10">
+<div id="childrenCountContainer" style="display:none;">
+    <label for="childrenCount">How Many Children?</label>
+    <input type="number" id="childrenCount" name="childrenCount" min="1">
+</div>
 
 <label>
   When Can You Realistically Study? (Select all that apply)
@@ -373,98 +419,21 @@ required>
 
 <h2>Courses & Class Schedule</h2>
 
-<label>Course 1 Name</label>
-<label>
-  Course 1 Name
-  <span class="required">*</span>
+<label for="courseCount">
+    How Many Courses Are You Taking This Term? (Include all classes you are currently enrolled in) <span class="required">*</span>
 </label>
-<input
-type="text"
-name="course1"
-placeholder="Biology"
-required>
 
-<label>Course 1 Format</label>
-<select name="course1Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
+<select id="courseCount" name="courseCount" required>
+    <option value="">Select Number of Courses</option>
+    <option value="1">1 Course</option>
+    <option value="2">2 Courses</option>
+    <option value="3">3 Courses</option>
+    <option value="4">4 Courses</option>
+    <option value="5">5 Courses</option>
 </select>
 
-<label>Course 1 Difficulty</label>
-<select name="course1Difficulty">
-<option value="">Select Difficulty</option>  
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 1 Credit Hours</label>
-<input type="number" name="course1Credits" min="1" max="6">
-
-<label>Course 1 Schedule</label>
-<textarea name="course1Schedule" rows="3"></textarea>
-
-<hr style="margin:30px 0;">
-
-<label>Course 2 Name</label>
-<input type="text" name="course2" placeholder="Statistics">
-
-<label>Course 2 Format</label>
-<select name="course2Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
-</select>
-
-<label>Course 2 Difficulty</label>
-<select name="course2Difficulty">
-<option value="">Select Difficulty</option>   
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 2 Credit Hours</label>
-<input type="number" name="course2Credits" min="1" max="6">
-
-<label>Course 2 Schedule</label>
-<textarea name="course2Schedule" rows="3"></textarea>
-
-<hr style="margin:30px 0;">
-
-<label>Course 3 Name</label>
-<input type="text" name="course3" placeholder="Psychology">
-
-<label>Course 3 Format</label>
-<select name="course3Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
-</select>
-
-<label>Course 3 Difficulty</label>
-<select name="course3Difficulty">
-<option value="">Select Difficulty</option>   
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 3 Credit Hours</label>
-<input type="number" name="course3Credits" min="1" max="6">
-
-<label>Course 3 Schedule</label>
-<textarea name="course3Schedule" rows="3"></textarea>
-
+<div id="coursesContainer"></div>
 </div>
-
 <div class="card">
 <h2>Study Availability</h2>
 
@@ -580,7 +549,7 @@ Group Project - Nov 12"></textarea>
 Which sounds most like you?
 </label>
 
-<select>
+<select name="studentBehavior">
 <option>Select One</option>    
 <option>I always feel behind</option>
 <option>I study a lot but forget information</option>
@@ -594,7 +563,7 @@ Which sounds most like you?
 When you sit down to study:
 </label>
 
-<select>
+<select name="studyApproach">
 <option>Select One</option>    
 <option>I get distracted</option>
 <option>I review things repeatedly</option>
@@ -608,7 +577,7 @@ When you sit down to study:
 What most hurts your grades?
 </label>
 
-<select>
+<select name="gradeObstacle">
 <option>Select One</option>    
 <option>Too many responsibilities</option>
 <option>Poor retention</option>
@@ -620,7 +589,7 @@ What most hurts your grades?
 
 </div>
 
-<button type="submit">
+<button type="submit" id="buildPlanBtn">
 Build My Semester Plan
 </button>
 
@@ -654,7 +623,53 @@ The completed version of this tool will generate:
 </div>
 
 </div>
+<div style="text-align:center; margin-top:20px;">
+    <button
+        type="button"
+        id="downloadPdfBtn"
+        style="
+            display:none;
+            max-width:350px;
+            margin:auto;
+        "
+    >
+        Download / Save PDF
+    </button>
+</div>
+<div id="emailGate" style="display:none; margin-top:40px;">
 
+  <div class="card">
+
+    <h2>Unlock Your Complete Student Success Blueprint</h2>
+
+    <p>
+      Get a personalized analysis including:
+    </p>
+
+    <ul>
+      <li>Student Type Analysis</li>
+      <li>A-System Score</li>
+      <li>Burnout Risk Assessment</li>
+      <li>Course-by-Course Strategy</li>
+      <li>30-Day Action Plan</li>
+    </ul>
+
+    <input
+      type="email"
+      id="emailInput"
+      placeholder="Enter your email"
+    >
+
+    <button
+      id="generateFullReport"
+      type="button"
+    >
+      Unlock Full Blueprint
+    </button>
+
+  </div>
+
+</div>
 </div>
 
 <div class="footer">
@@ -670,6 +685,10 @@ document
 
 e.preventDefault();
 document.getElementById("results").style.display = "block";
+document.getElementById("results")
+.scrollIntoView({
+    behavior: "smooth"
+});
 const studyWindows =
 document.querySelectorAll(
 'input[name="studyWindow"]:checked'
@@ -681,6 +700,7 @@ alert(
 );
 return;
 }
+document.getElementById("buildPlanBtn").style.display = "none";
 document.getElementById("results").innerHTML = `
 <div class="card">
    <h2>Building Your Student Dad OS Plan...</h2>
@@ -692,12 +712,40 @@ const formData = new FormData(this);
 
 const payload = Object.fromEntries(formData.entries());
 
+payload.plannerType = "quick";
+
 payload.studyWindow =
     formData.getAll("studyWindow").join(", ");
+    
+payload.studyMethods =
+    formData.getAll("studyMethods").join(", ");
+
+payload.courses = [];
+
+for (let i = 1; i <= 5; i++) {
+
+    const name =
+        formData.get(`course${i}Name`);
+
+    if (name) {
+
+        payload.courses.push({
+            name: name,
+            format: formData.get(`course${i}Format`) || "",
+            difficulty: formData.get(`course${i}Difficulty`) || "",
+            credits: formData.get(`course${i}Credits`) || "",
+            schedule: formData.get(`course${i}Schedule`) || ""
+        });
+
+    }
+
+}
+
+window.studentData = payload;
 
 console.log(payload);
 const response = await fetch(
-"https://studentdad-os.thestudentdad.workers.dev",
+"https://semester-planner-v2.thestudentdad.workers.dev/",
 {
 method: "POST",
 headers: {
@@ -717,12 +765,188 @@ document.getElementById("results").innerHTML = `
    </div>
 </div>
 `;
-
+document.getElementById("downloadPdfBtn")
+.style.display = "block";
+    
 document.getElementById("results")
 .style.display = "block";
+
+document.getElementById("emailGate")
+.style.display = "block";
+
+});
+
+document
+.getElementById("generateFullReport")
+.addEventListener("click", async () => {
+
+    const email =
+        document.getElementById("emailInput").value;
+
+    if (!email) {
+        alert("Please enter an email address.");
+        return;
+    }
+    const button = document.getElementById("generateFullReport");
+
+button.disabled = true;
+button.textContent = "Generating Blueprint...";
+    document.getElementById("downloadPdfBtn").style.display = "none";
+    document.getElementById("emailGate").style.display = "none";
+    document.getElementById("results").innerHTML = `
+    <div class="card">
+        <h2>Building Your Complete Student Success Blueprint...</h2>
+        <p>Analyzing your profile and generating recommendations.</p>
+    </div>
+    `;
+
+    const response = await fetch(
+      "https://semester-planner-v2.thestudentdad.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            ...window.studentData,
+            plannerType: "full",
+            email: email
+        })
+      }
+    );
+
+    const result = await response.json();
+
+document.getElementById("results").innerHTML = `
+  <div class="planner-success-message">
+    <h3>🎉 Your Student Success Blueprint Has Been Generated</h3>
+
+    <p>
+      Your personalized semester plan appears below.
+    </p>
+
+    <p>
+      📩 Check your email for your Student Dad Semester Success Blueprint PDF.
+    </p>
+  </div>
+    
+  <div class="card">
+    <h2>Your Complete Student Success Blueprint</h2>
+
+    <div class="placeholder">
+      ${result.plan}
+    </div>
+  </div>
+`;
+
+    document.getElementById("downloadPdfBtn")
+    .style.display = "block";
+    document.getElementById("results")
+.scrollIntoView({
+    behavior: "smooth"
+});
+
 });
 
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const childrenSelect = document.getElementById("children");
+    const childrenCountContainer = document.getElementById("childrenCountContainer");
+    const childrenCountInput = document.getElementById("childrenCount");
+
+    function toggleChildrenCount() {
+        if (childrenSelect.value === "Yes") {
+            childrenCountContainer.style.display = "block";
+            childrenCountInput.required = true;
+        } else {
+            childrenCountContainer.style.display = "none";
+            childrenCountInput.required = false;
+            childrenCountInput.value = "";
+        }
+    }
+
+    childrenSelect.addEventListener("change", toggleChildrenCount);
+
+    // Run on page load
+    toggleChildrenCount();
+});
+</script>
+<script>const courseCountSelect = document.getElementById('courseCount');
+const coursesContainer = document.getElementById('coursesContainer');
+
+courseCountSelect.addEventListener('change', function () {
+
+    const count = parseInt(this.value) || 0;
+
+    coursesContainer.innerHTML = '';
+
+    for (let i = 1; i <= count; i++) {
+
+        coursesContainer.insertAdjacentHTML('beforeend', `
+            <div class="course-block">
+
+                <hr>
+
+                <h3>Course ${i}</h3>
+
+                <label>Course Name <span class="required">*</span></label>
+                <input
+                    type="text"
+                    name="course${i}Name"
+                    placeholder="Biology"
+                    required
+                >
+
+                <label>Format</label>
+                <select name="course${i}Format">
+                    <option value="">Select Format</option>
+                    <option>Online</option>
+                    <option>In-Person</option>
+                    <option>Hybrid</option>
+                </select>
+
+                <label>Difficulty</label>
+                <select name="course${i}Difficulty">
+                    <option value="">Select Difficulty</option>
+                    <option>Easy</option>
+                    <option>Moderate</option>
+                    <option>Hard</option>
+                </select>
+
+                <label>Credit Hours</label>
+                <input
+                    type="number"
+                    name="course${i}Credits"
+                    min="1"
+                    max="10"
+                >
+
+                <label>Schedule</label>
+                <textarea
+                    name="course${i}Schedule"
+                    rows="3"
+                    placeholder="MWF 9am-10am"
+                ></textarea>
+
+            </div>
+        `);
+
+    }
+
+});
+</script>
+<script>
+
+document
+.getElementById("downloadPdfBtn")
+.addEventListener("click", function() {
+
+    window.print();
+
+});
+
+</script>
 </body>
 </html>
