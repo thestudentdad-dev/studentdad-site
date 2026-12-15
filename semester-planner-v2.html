@@ -375,98 +375,21 @@ required>
 
 <h2>Courses & Class Schedule</h2>
 
-<label>Course 1 Name</label>
-<label>
-  Course 1 Name
-  <span class="required">*</span>
+<label for="courseCount">
+    How Many Courses Are You Taking This Term? (Include all classes you are currently enrolled in) <span class="required">*</span>
 </label>
-<input
-type="text"
-name="course1"
-placeholder="Biology"
-required>
 
-<label>Course 1 Format</label>
-<select name="course1Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
+<select id="courseCount" required>
+    <option value="">Select Number of Courses</option>
+    <option value="1">1 Course</option>
+    <option value="2">2 Courses</option>
+    <option value="3">3 Courses</option>
+    <option value="4">4 Courses</option>
+    <option value="5">5 Courses</option>
 </select>
 
-<label>Course 1 Difficulty</label>
-<select name="course1Difficulty">
-<option value="">Select Difficulty</option>  
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 1 Credit Hours</label>
-<input type="number" name="course1Credits" min="1" max="6">
-
-<label>Course 1 Schedule</label>
-<textarea name="course1Schedule" rows="3"></textarea>
-
-<hr style="margin:30px 0;">
-
-<label>Course 2 Name</label>
-<input type="text" name="course2" placeholder="Statistics">
-
-<label>Course 2 Format</label>
-<select name="course2Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
-</select>
-
-<label>Course 2 Difficulty</label>
-<select name="course2Difficulty">
-<option value="">Select Difficulty</option>   
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 2 Credit Hours</label>
-<input type="number" name="course2Credits" min="1" max="6">
-
-<label>Course 2 Schedule</label>
-<textarea name="course2Schedule" rows="3"></textarea>
-
-<hr style="margin:30px 0;">
-
-<label>Course 3 Name</label>
-<input type="text" name="course3" placeholder="Psychology">
-
-<label>Course 3 Format</label>
-<select name="course3Format">
-<option value="">Select Format</option>  
-<option>Online Async</option>
-<option>Online Live</option>
-<option>In Person</option>
-<option>Hybrid</option>
-</select>
-
-<label>Course 3 Difficulty</label>
-<select name="course3Difficulty">
-<option value="">Select Difficulty</option>   
-<option>Easy</option>
-<option>Moderate</option>
-<option>Difficult</option>
-</select>
-
-<label>Course 3 Credit Hours</label>
-<input type="number" name="course3Credits" min="1" max="6">
-
-<label>Course 3 Schedule</label>
-<textarea name="course3Schedule" rows="3"></textarea>
-
+<div id="coursesContainer"></div>
 </div>
-
 <div class="card">
 <h2>Study Availability</h2>
 
@@ -848,6 +771,70 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Run on page load
     toggleChildrenCount();
+});
+</script>
+<script>const courseCountSelect = document.getElementById('courseCount');
+const coursesContainer = document.getElementById('coursesContainer');
+
+courseCountSelect.addEventListener('change', function () {
+
+    const count = parseInt(this.value) || 0;
+
+    coursesContainer.innerHTML = '';
+
+    for (let i = 1; i <= count; i++) {
+
+        coursesContainer.insertAdjacentHTML('beforeend', `
+            <div class="course-block">
+
+                <hr>
+
+                <h3>Course ${i}</h3>
+
+                <label>Course Name <span class="required">*</span></label>
+                <input
+                    type="text"
+                    name="course${i}Name"
+                    placeholder="Biology"
+                    required
+                >
+
+                <label>Format</label>
+                <select name="course${i}Format">
+                    <option value="">Select Format</option>
+                    <option>Online</option>
+                    <option>In-Person</option>
+                    <option>Hybrid</option>
+                </select>
+
+                <label>Difficulty</label>
+                <select name="course${i}Difficulty">
+                    <option value="">Select Difficulty</option>
+                    <option>Easy</option>
+                    <option>Moderate</option>
+                    <option>Hard</option>
+                </select>
+
+                <label>Credit Hours</label>
+                <input
+                    type="number"
+                    name="course${i}Credits"
+                    min="1"
+                    max="10"
+                >
+
+                <label>Schedule</label>
+                <textarea
+                    name="course${i}Schedule"
+                    rows="3"
+                    placeholder="MWF 9am-10am"
+                ></textarea>
+
+            </div>
+        `);
+
+    }
+
 });
 </script>
 </body>
