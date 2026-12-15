@@ -589,7 +589,7 @@ What most hurts your grades?
 
 </div>
 
-<button type="submit">
+<button type="submit" id="buildPlanBtn">
 Build My Semester Plan
 </button>
 
@@ -627,7 +627,11 @@ The completed version of this tool will generate:
     <button
         type="button"
         id="downloadPdfBtn"
-        style="display:none;"
+        style="
+            display:none;
+            max-width:350px;
+            margin:auto;
+        "
     >
         Download / Save PDF
     </button>
@@ -681,6 +685,10 @@ document
 
 e.preventDefault();
 document.getElementById("results").style.display = "block";
+document.getElementById("results")
+.scrollIntoView({
+    behavior: "smooth"
+});
 const studyWindows =
 document.querySelectorAll(
 'input[name="studyWindow"]:checked'
@@ -692,6 +700,7 @@ alert(
 );
 return;
 }
+document.getElementById("buildPlanBtn").style.display = "none";
 document.getElementById("results").innerHTML = `
 <div class="card">
    <h2>Building Your Student Dad OS Plan...</h2>
@@ -758,6 +767,7 @@ document.getElementById("results").innerHTML = `
 `;
 document.getElementById("downloadPdfBtn")
 .style.display = "block";
+    
 document.getElementById("results")
 .style.display = "block";
 
@@ -777,7 +787,12 @@ document
         alert("Please enter an email address.");
         return;
     }
+    const button = document.getElementById("generateFullReport");
 
+button.disabled = true;
+button.textContent = "Generating Blueprint...";
+    document.getElementById("downloadPdfBtn").style.display = "none";
+    document.getElementById("emailGate").style.display = "none";
     document.getElementById("results").innerHTML = `
     <div class="card">
         <h2>Building Your Complete Student Success Blueprint...</h2>
@@ -814,7 +829,7 @@ document.getElementById("results").innerHTML = `
       📩 Check your email for your Student Dad Semester Success Blueprint PDF.
     </p>
   </div>
-
+    
   <div class="card">
     <h2>Your Complete Student Success Blueprint</h2>
 
@@ -826,6 +841,10 @@ document.getElementById("results").innerHTML = `
 
     document.getElementById("downloadPdfBtn")
     .style.display = "block";
+    document.getElementById("results")
+.scrollIntoView({
+    behavior: "smooth"
+});
 
 });
 
