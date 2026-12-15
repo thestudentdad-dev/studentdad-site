@@ -66,7 +66,51 @@ max-width:700px;
 margin:auto;
 line-height:1.6;
 }
+@media print {
 
+    body * {
+        visibility: hidden;
+    }
+
+    #results,
+    #results * {
+        visibility: visible;
+    }
+
+    #results {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .nav,
+    .hero,
+    form,
+    #emailGate,
+    #downloadPdfBtn,
+    .footer {
+        display: none !important;
+    }
+
+}
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: none;
+    }
+
+    .placeholder {
+        background: white;
+        border-left: none;
+        padding: 0;
+    }
+}
 .container{
 width:90%;
 max-width:900px;
@@ -379,7 +423,7 @@ required>
     How Many Courses Are You Taking This Term? (Include all classes you are currently enrolled in) <span class="required">*</span>
 </label>
 
-<select id="courseCount" required>
+<select id="courseCount" name="courseCount" required>
     <option value="">Select Number of Courses</option>
     <option value="1">1 Course</option>
     <option value="2">2 Courses</option>
@@ -579,6 +623,15 @@ The completed version of this tool will generate:
 </div>
 
 </div>
+<div style="text-align:center; margin-top:20px;">
+    <button
+        type="button"
+        id="downloadPdfBtn"
+        style="display:none;"
+    >
+        Download / Save PDF
+    </button>
+</div>
 <div id="emailGate" style="display:none; margin-top:40px;">
 
   <div class="card">
@@ -703,7 +756,8 @@ document.getElementById("results").innerHTML = `
    </div>
 </div>
 `;
-
+document.getElementById("downloadPdfBtn")
+.style.display = "block";
 document.getElementById("results")
 .style.display = "block";
 
@@ -769,6 +823,9 @@ document.getElementById("results").innerHTML = `
     </div>
   </div>
 `;
+
+    document.getElementById("downloadPdfBtn")
+    .style.display = "block";
 
 });
 
@@ -860,6 +917,17 @@ courseCountSelect.addEventListener('change', function () {
     }
 
 });
+</script>
+<script>
+
+document
+.getElementById("downloadPdfBtn")
+.addEventListener("click", function() {
+
+    window.print();
+
+});
+
 </script>
 </body>
 </html>
