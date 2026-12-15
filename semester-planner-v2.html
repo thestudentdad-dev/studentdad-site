@@ -650,12 +650,36 @@ const formData = new FormData(this);
 
 const payload = Object.fromEntries(formData.entries());
 
-window.studentData = payload;
-
 payload.plannerType = "quick";
 
 payload.studyWindow =
     formData.getAll("studyWindow").join(", ");
+    
+payload.studyMethods =
+    formData.getAll("studyMethods").join(", ");
+
+payload.courses = [];
+
+for (let i = 1; i <= 5; i++) {
+
+    const name =
+        formData.get(`course${i}Name`);
+
+    if (name) {
+
+        payload.courses.push({
+            name: name,
+            format: formData.get(`course${i}Format`) || "",
+            difficulty: formData.get(`course${i}Difficulty`) || "",
+            credits: formData.get(`course${i}Credits`) || "",
+            schedule: formData.get(`course${i}Schedule`) || ""
+        });
+
+    }
+
+}
+
+window.studentData = payload;
 
 console.log(payload);
 const response = await fetch(
