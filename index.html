@@ -28,12 +28,25 @@ body{
 }
 
 .hero{
+    position:relative;
+    overflow:hidden;
     background:linear-gradient(135deg,#0f172a,#1e3a5f);
     color:white;
     padding:100px 20px;
     text-align:left;
 }
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
 
+    background-image:url("IMG_0639.PNG");
+    background-size:cover;
+    background-position:center;
+
+    opacity:0.10;
+    z-index:0;
+}
 .container{
     width:90%;
     max-width:1100px;
@@ -52,6 +65,9 @@ body{
 }
 
 .hero-content{
+    position:relative;
+    z-index:1;
+
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -63,23 +79,6 @@ body{
 .hero-text{
     flex:1;
     text-align:left;
-}
-
-.hero-image{
-    flex:0 0 320px;
-    display:flex;
-    justify-content:center;
-}
-
-.hero-image img{
-    max-width:300px;
-    width:100%;
-    height:400px;
-    object-fit:cover;
-    object-position:center top;
-    border-radius:20px;
-    border:4px solid rgba(255,255,255,.1);
-    box-shadow:0 25px 50px rgba(0,0,0,.35);
 }
 
 .button-group{
@@ -197,10 +196,6 @@ footer{
 .hero{
     padding:70px 20px;
 }
-.hero-image img{
-    max-width:220px;
-    width:100%;
-}
 .hero h1{
     font-size:1.85rem;
     line-height:1.2;
@@ -214,11 +209,6 @@ footer{
 .hero-content{
     flex-direction:column;
     gap:30px;
-}
-
-.hero-image{
-    flex:none;
-    order:-1;
 }
 .hero-text{
   text-align:center;
@@ -296,10 +286,6 @@ footer{
                     ✅ Proven Study Systems
                 </div>
 
-            </div>
-
-            <div class="hero-image">
-                <img src="Screenshot.jpg" alt="Student Dad">
             </div>
 
         </div>
