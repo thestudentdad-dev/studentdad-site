@@ -331,12 +331,272 @@ footer{
 
 }
 
+/* ==========================
+   STUDENT DAD HEADER
+========================== */
 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* BRAND LOGO */
+
+.site-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.logo-title {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: white;
+}
+
+.logo-title span {
+    color: #f59e0b;
+}
+
+.logo-tagline {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #cbd5e1;
+    margin-top: 5px;
+}
+
+/* DESKTOP NAVIGATION */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.desktop-nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+    color: #f59e0b;
+}
+
+/* NAVIGATION CTA */
+
+.desktop-nav .nav-cta {
+    background: #f59e0b;
+    color: #0f172a;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+}
+
+.desktop-nav .nav-cta:hover {
+    background: #fbbf24;
+    color: #0f172a;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+    display: none;
+}
+
+.mobile-menu summary {
+    cursor: pointer;
+    color: white;
+    font-size: 26px;
+    line-height: 1;
+    list-style: none;
+    padding: 8px;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background: #0f172a;
+    border-top: 1px solid #334155;
+    padding: 20px 24px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.mobile-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.mobile-nav a:hover {
+    color: #f59e0b;
+}
+
+.mobile-nav .nav-cta {
+    background: #f59e0b;
+    color: #0f172a;
+    padding: 12px 18px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        padding: 14px 20px;
+    }
+
+    .logo-title {
+        font-size: 21px;
+    }
+
+    .logo-tagline {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+.site-header a:focus-visible,
+.site-header summary:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 4px;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
 </style>
 </head>
 
 <body>
+<!-- STUDENT DAD NAVIGATION HEADER -->
 
+<header class="site-header">
+
+    <div class="header-container">
+
+        <!-- BRAND LOGO -->
+
+        <a href="/" class="site-logo">
+
+            <div class="logo-title">
+                STUDENT <span>DAD</span>
+            </div>
+
+            <div class="logo-tagline">
+                EDUCATION • SYSTEMS • SUCCESS
+            </div>
+
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+
+            <a href="/">Home</a>
+
+            <a href="/resources.html">Resources</a>
+
+            <a href="/semester-planner.html">
+                Semester Planner
+            </a>
+
+            <a href="/#why-student-dad">
+                About
+            </a>
+
+            <a href="/#get-started" class="nav-cta">
+                Get Started →
+            </a>
+
+        </nav>
+
+        <!-- MOBILE NAVIGATION -->
+
+        <details class="mobile-menu">
+
+            <summary aria-label="Toggle navigation menu">
+                ☰
+            </summary>
+
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+
+                <a href="/">Home</a>
+
+                <a href="/resources.html">Resources</a>
+
+                <a href="/semester-planner.html">
+                    Semester Planner
+                </a>
+
+                <a href="/#why-student-dad">
+                    About
+                </a>
+
+                <a href="/#get-started" class="nav-cta">
+                    Get Started →
+                </a>
+
+            </nav>
+
+        </details>
+
+    </div>
+
+</header>
 <section class="hero">
     <div class="container">
 
@@ -383,7 +643,7 @@ footer{
 
 <!-- WHY STUDENT DAD -->
 
-<section class="section about">
+<section class="section about" id="why-student-dad">
 
 <div class="container">
 
@@ -419,7 +679,7 @@ Choose the resource that fits where you are right now.
 
 <div class="features">
 
-<div class="card">
+<div class="card" id="get-started">
 <h3>🎯 Student Success Assessment</h3>
 <p>
 Find what's holding you back from better grades.
