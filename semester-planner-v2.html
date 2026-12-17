@@ -7,6 +7,16 @@
 <title>Student Dad OS Planner</title>
 
 <style>
+/* THE STUDENT DAD BRAND COLORS */
+
+:root {
+    --navy: #0f172a;
+    --navy-secondary: #1e3a5f;
+    --accent: #7dd3fc;
+    --accent-hover: #38bdf8;
+    --white: #ffffff;
+    --text-muted: #cbd5e1;
+}
 .placeholder h2 {
 color: #1e3a5f;
 margin-top: 25px;
@@ -47,8 +57,11 @@ color:#1a202c;
     font-weight:600;
 }
 
-.nav a:hover{
-    color:#f59e0b;
+.nav a:hover {
+    color: #0284c7;
+}
+.nav {
+    border-bottom: 2px solid rgba(125,211,252,0.3);
 }
 .hero{
 background:#0f172a;
@@ -136,12 +149,18 @@ margin:40px auto;
     margin:8px 0;
     line-height:1.5;
 }
-.card{
-background:white;
-border-radius:12px;
-padding:30px;
-margin-bottom:25px;
-box-shadow:0 4px 12px rgba(0,0,0,.08);
+/* PLANNER CARDS */
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(125,211,252,0.35);
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.08);
 }
 .checkbox-group label{
     display:flex;
@@ -172,15 +191,41 @@ margin-top:15px;
 font-weight:600;
 }
 
+/* FORM INPUTS */
+
 input,
 select,
-textarea{
-width:100%;
-padding:12px;
-margin-top:8px;
-border:1px solid #d1d5db;
-border-radius:8px;
-font-size:16px;
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* ACTIVE FORM FIELDS */
+
+input:not([type="checkbox"]):focus,
+select:focus,
+textarea:focus {
+    border-color: #0284c7;
+    outline: 2px solid transparent;
+
+    box-shadow:
+        0 0 0 3px rgba(125,211,252,0.35);
+}
+
+/* CHECKBOX ACCENT */
+
+input[type="checkbox"] {
+    accent-color: #0284c7;
 }
 
 .checkbox-group{
@@ -196,20 +241,48 @@ width:auto;
 margin-right:8px;
 }
 
-button{
-width:100%;
-background:#f59e0b;
-color:white;
-border:none;
-padding:16px;
-font-size:18px;
-border-radius:10px;
-cursor:pointer;
-margin-top:20px;
+/* PLANNER BUTTONS */
+
+button {
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #7dd3fc,
+        #38bdf8
+    );
+
+    color: #0f172a;
+    border: none;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 4px 12px rgba(125,211,252,0.2);
 }
 
-button:hover{
-background:#d97706;
+button:hover {
+    background: linear-gradient(
+        135deg,
+        #bae6fd,
+        #7dd3fc
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(125,211,252,0.3);
+}
+
+button:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 3px;
 }
 
 .results{
@@ -217,11 +290,15 @@ display:none;
 margin-top:40px;
 }
 
-.placeholder{
-background:#eef2ff;
-border-left:5px solid #3b82f6;
-padding:20px;
-border-radius:10px;
+/* AI RESULTS CONTAINER */
+
+.placeholder {
+    background: #f0f9ff;
+
+    border-left: 5px solid #38bdf8;
+
+    padding: 20px;
+    border-radius: 10px;
 }
 
 .footer{
@@ -229,7 +306,48 @@ text-align:center;
 color:#64748b;
 padding:40px;
 }
+/* MOBILE PLANNER OPTIMIZATION */
 
+@media (max-width: 600px) {
+
+    .nav {
+        padding: 15px 10px;
+    }
+
+    .nav a {
+        display: inline-block;
+        margin: 6px 8px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    .placeholder {
+        padding: 15px;
+        overflow-wrap: break-word;
+    }
+}
 </style>
 
 </head>
