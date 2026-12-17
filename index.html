@@ -19,6 +19,11 @@
     padding:0;
     box-sizing:border-box;
 }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 :root {
   --navy: #0f172a;
   --navy-secondary: #1e3a5f;
@@ -485,10 +490,69 @@ footer{
 
 .mobile-nav .nav-cta {
     background: #7dd3fc;
-    color
+    color: #0f172a;
+    padding: 12px 18px;
+    border-radius: 30px;
+    text-align: center;
+}
 
 .hero-highlight {
     color: #7dd3fc;
+}
+/* MOBILE HERO AND BUTTON FIX */
+@media (max-width: 768px) {
+
+    .hero {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 60px 20px;
+    }
+
+    .hero-content,
+    .hero-text {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .hero h1 {
+        font-size: 1.85rem;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+    }
+
+    .hero-highlight {
+        white-space: normal;
+    }
+
+    .button-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .hero .button-group .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        max-width: 320px;
+        min-width: 0;
+
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: break-word;
+        text-align: center;
+
+        margin: 0 auto;
+    }
 }
 </style>
 </head>
