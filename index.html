@@ -19,7 +19,14 @@
     padding:0;
     box-sizing:border-box;
 }
-
+:root {
+  --navy: #0f172a;
+  --navy-secondary: #1e3a5f;
+  --accent: #7dd3fc;
+  --accent-hover: #38bdf8;
+  --white: #ffffff;
+  --text-muted: #cbd5e1;
+}
 body{
     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     background:#f7f9fc;
@@ -121,49 +128,48 @@ body{
 }
 
 /* PRIMARY BUTTON */
-
 .btn-primary {
     background: linear-gradient(
         135deg,
-        #f59e0b,
-        #d97706
+        #7dd3fc,
+        #38bdf8
     );
 
     color: #0f172a;
 
     box-shadow:
-        0 6px 20px rgba(245,158,11,0.25);
+        0 6px 20px rgba(125,211,252,0.25);
 }
 
 .btn-primary:hover {
     background: linear-gradient(
         135deg,
-        #fbbf24,
-        #f59e0b
+        #bae6fd,
+        #7dd3fc
     );
 
     transform: translateY(-3px);
 
     box-shadow:
-        0 10px 28px rgba(245,158,11,0.4);
+        0 10px 28px rgba(125,211,252,0.4);
 }
 
-/* SECONDARY BUTTON */
 
+/* SECONDARY BUTTON */
 .btn-secondary {
     background: rgba(255,255,255,0.08);
 
     color: white;
 
-    border: 2px solid rgba(255,255,255,0.35);
+    border: 2px solid rgba(125,211,252,0.45);
 
     backdrop-filter: blur(8px);
 }
 
 .btn-secondary:hover {
-    background: rgba(255,255,255,0.16);
+    background: rgba(125,211,252,0.12);
 
-    border-color: white;
+    border-color: #7dd3fc;
 
     transform: translateY(-3px);
 }
@@ -384,7 +390,7 @@ footer{
 }
 
 .logo-title span {
-    color: #f59e0b;
+    color: #7dd3fc;
 }
 
 .logo-tagline {
@@ -412,13 +418,13 @@ footer{
 }
 
 .desktop-nav a:hover {
-    color: #f59e0b;
+    color: #7dd3fc;
 }
 
 /* NAVIGATION CTA */
 
 .desktop-nav .nav-cta {
-    background: #f59e0b;
+    background: #7dd3fc;
     color: #0f172a;
     padding: 11px 22px;
     border-radius: 50px;
@@ -426,7 +432,7 @@ footer{
 }
 
 .desktop-nav .nav-cta:hover {
-    background: #fbbf24;
+    background: #38bdf8;
     color: #0f172a;
 }
 
@@ -474,61 +480,12 @@ footer{
 }
 
 .mobile-nav a:hover {
-    color: #f59e0b;
+    color: #7dd3fc;
 }
 
 .mobile-nav .nav-cta {
-    background: #f59e0b;
-    color: #0f172a;
-    padding: 12px 18px;
-    border-radius: 30px;
-    text-align: center;
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
-
-    .header-container {
-        padding: 14px 20px;
-    }
-
-    .logo-title {
-        font-size: 21px;
-    }
-
-    .logo-tagline {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .desktop-nav {
-        display: none;
-    }
-
-    .mobile-menu {
-        display: block;
-    }
-
-}
-
-/* ACCESSIBILITY */
-
-.site-header a:focus-visible,
-.site-header summary:focus-visible {
-    outline: 3px solid #fbbf24;
-    outline-offset: 4px;
-}
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
+    background: #7dd3fc;
+    color
 </style>
 </head>
 
