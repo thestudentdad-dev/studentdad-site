@@ -554,6 +554,30 @@ footer{
         margin: 0 auto;
     }
 }
+/* FIX MOBILE NAVIGATION OVERFLOW */
+
+@media screen and (max-width: 768px) {
+
+    .desktop-nav {
+        display: none !important;
+    }
+
+    .mobile-menu {
+        display: block !important;
+    }
+
+    .header-container {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 14px 20px;
+    }
+
+    .site-logo {
+        min-width: 0;
+    }
+
+}
 </style>
 </head>
 
