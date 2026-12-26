@@ -584,3 +584,46 @@ button:focus-visible {
     }
 
 }
+/* FIX ARTICLE CTA HEADLINE VISIBILITY */
+
+.article .article-cta h2 {
+    color: #ffffff;
+    margin: 0 0 15px;
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+    line-height: 1.25;
+}
+
+.article .article-cta h2 span {
+    color: #7dd3fc;
+}
+/* FIX CTA BENEFIT LIST */
+
+.article .article-cta-benefits {
+    list-style: none;
+    padding-left: 0;
+    margin: 22px 0 28px;
+}
+
+.article .article-cta-benefits li {
+    list-style: none;
+    position: relative;
+    padding-left: 28px;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.article .article-cta-benefits li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #7dd3fc;
+    font-weight: 800;
+}
+/* FIX CTA LABEL */
+
+.article .article-cta-label {
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
