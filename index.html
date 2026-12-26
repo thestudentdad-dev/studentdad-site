@@ -352,7 +352,42 @@ footer{
 }
 
 }
+/* ===================================
+   FEATURED ARTICLES
+=================================== */
 
+#featured-articles {
+    background: #f7f9fc;
+}
+
+#featured-articles .card {
+    min-height: 300px;
+}
+
+#featured-articles .card h3 {
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+#featured-articles .card p {
+    text-align: left;
+    margin-bottom: 25px;
+    color: #475569;
+}
+
+#featured-articles .card .btn {
+    margin-top: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #featured-articles .card {
+        min-height: auto;
+    }
+
+}
 /* ==========================
    STUDENT DAD HEADER
 ========================== */
@@ -622,6 +657,8 @@ footer{
 
             <a href="/">Home</a>
 
+            <a href="/articles/">Articles</a>
+
             <a href="/resources.html">Resources</a>
 
             <a href="/semester-planner.html">
@@ -649,6 +686,8 @@ footer{
             <nav class="mobile-nav" aria-label="Mobile navigation">
 
                 <a href="/">Home</a>
+
+                <a href="/articles/">Articles</a>
 
                 <a href="/resources.html">Resources</a>
 
@@ -825,6 +864,124 @@ Explore Prompts
 </div>
 
 </div>
+
+</section>
+
+<!-- ===================================
+     FEATURED STUDENT DAD ARTICLES
+=================================== -->
+
+<section class="section" id="featured-articles">
+
+    <div class="container">
+
+        <h2>
+            College Success Articles
+        </h2>
+
+        <p>
+            Practical strategies for balancing college,
+            work, family, and everything in between.
+            Learn how to study more effectively,
+            manage your time, and build systems
+            that support your academic goals.
+        </p>
+
+        <div class="features">
+
+            <!-- ARTICLE 1 -->
+
+            <div class="card">
+
+                <h3>
+                    📚 How to Study While Working Full-Time
+                </h3>
+
+                <p>
+                    Discover seven practical strategies
+                    for studying effectively while balancing
+                    full-time employment, college,
+                    and family responsibilities.
+                </p>
+
+                <a
+                    href="/articles/study-while-working-full-time/"
+                    class="btn btn-primary"
+                >
+                    Read Article →
+                </a>
+
+            </div>
+
+
+            <!-- ARTICLE 2 -->
+
+            <div class="card">
+
+                <h3>
+                    🎯 7 Study Tips for Nontraditional Students
+                </h3>
+
+                <p>
+                    Learn how to choose effective study methods,
+                    improve your understanding,
+                    and make the most of your limited study time.
+                </p>
+
+                <a
+                    href="/articles/study-tips-nontraditional-students/"
+                    class="btn btn-primary"
+                >
+                    Read Article →
+                </a>
+
+            </div>
+
+
+            <!-- ARTICLE 3 -->
+
+            <div class="card">
+
+                <h3>
+                    🗓️ How to Create a Study Schedule
+                </h3>
+
+                <p>
+                    Build a realistic study schedule
+                    around your work hours,
+                    family responsibilities,
+                    and college coursework.
+                </p>
+
+                <a
+                    href="/articles/study-schedule-working-students/"
+                    class="btn btn-primary"
+                >
+                    Read Article →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIEW ALL ARTICLES BUTTON -->
+
+        <div style="
+            text-align:center;
+            margin-top:40px;
+        ">
+
+            <a
+                href="/articles/"
+                class="btn btn-primary"
+            >
+                Explore All Articles →
+            </a>
+
+        </div>
+
+    </div>
 
 </section>
 
