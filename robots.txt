@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thestudentdad.com/sitemap.xml
+Sitemap: https://studentdad.com/sitemap.xml
