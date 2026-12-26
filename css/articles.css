@@ -1,1 +1,586 @@
-*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:#1a202c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.75}a{color:#0369a1}a:focus-visible,button:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}.header{background:#0f172a;color:white;padding:17px 5%}.head-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.logo{font-size:24px;font-weight:800;text-decoration:none;color:white;line-height:1.2}.logo span{color:#7dd3fc}.tag{font-size:9px;letter-spacing:1.5px;color:#cbd5e1}.header nav{display:flex;gap:20px;flex-wrap:wrap}.header nav a{color:#e2e8f0;text-decoration:none;font-weight:600;font-size:14px}.header nav a:hover{color:#7dd3fc}.wrap{width:min(1100px,90%);margin:auto}.intro{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:white;padding:75px 0}.intro h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.2;margin:0 0 15px}.intro p{max-width:760px;font-size:1.13rem;color:#e2e8f0}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:800;color:#38bdf8}.section{padding:50px 0}.section h2{line-height:1.3}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:26px;box-shadow:0 5px 18px #0f172a0b;display:flex;flex-direction:column}.card h3{line-height:1.35;margin:10px 0}.card p{flex:1;color:#475569}.pill{font-size:.78rem;font-weight:700;color:#075985;background:#e0f2fe;padding:5px 10px;border-radius:20px;align-self:flex-start}.button{display:inline-block;background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#0f172a;text-decoration:none;border:0;border-radius:40px;padding:13px 22px;font-weight:800;cursor:pointer;text-align:center}.button:hover{background:#bae6fd}.article{width:min(760px,90%);margin:45px auto 65px;background:white;border-radius:16px;padding:clamp(24px,5vw,55px);box-shadow:0 6px 24px #0f172a0c}.article h1{font-size:clamp(2rem,4vw,2.8rem);line-height:1.2}.article h2{margin-top:38px;line-height:1.3;color:#0f172a}.article p,.article li{font-size:1.05rem}.article li{margin-bottom:8px}.article .lead{font-size:1.2rem;color:#334155}.muted{color:#64748b}.callout{border-left:5px solid #38bdf8;background:#eff6ff;padding:18px 22px;margin:28px 0}.signup{background:#0f172a;color:white;border-radius:16px;padding:30px;margin-top:45px}.signup p{color:#cbd5e1}.related{border-top:1px solid #e2e8f0;margin-top:40px;padding-top:25px}.related li{margin:8px 0}.breadcrumbs{font-size:.9rem;color:#64748b}.footer{padding:32px 5%;text-align:center;color:#64748b;border-top:1px solid #e2e8f0}@media(max-width:600px){.intro{padding:55px 0}.header nav{gap:14px}.article{margin-top:20px}.section{padding:35px 0}}
+/* ===================================
+   STUDENT DAD GLOBAL STYLES
+=================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f9fc;
+    color: #1a202c;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.75;
+}
+
+a {
+    color: #0369a1;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+
+/* ===================================
+   HEADER AND NAVIGATION
+=================================== */
+
+.header {
+    background: #0f172a;
+    color: white;
+    padding: 17px 5%;
+}
+
+.head-inner {
+    max-width: 1100px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* LOGO */
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+    color: white;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: #7dd3fc;
+}
+
+.tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #cbd5e1;
+}
+
+/* NAVIGATION */
+
+.header nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.header nav a:hover {
+    color: #7dd3fc;
+}
+
+
+/* ===================================
+   GENERAL LAYOUT
+=================================== */
+
+.wrap {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 50px 0;
+}
+
+.section h2 {
+    line-height: 1.3;
+}
+
+
+/* ===================================
+   ARTICLES LANDING PAGE HERO
+=================================== */
+
+.intro {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a5f
+    );
+
+    color: white;
+    padding: 75px 0;
+}
+
+.intro h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+.intro p {
+    max-width: 760px;
+    font-size: 1.13rem;
+    color: #e2e8f0;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #38bdf8;
+}
+
+
+/* ===================================
+   ARTICLE DIRECTORY GRID
+=================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+
+    gap: 22px;
+}
+
+
+/* ===================================
+   ARTICLE CARDS
+=================================== */
+
+.card {
+    background: white;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 26px;
+
+    box-shadow: 0 5px 18px #0f172a0b;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    line-height: 1.35;
+    margin: 10px 0;
+}
+
+.card p {
+    flex: 1;
+    color: #475569;
+}
+
+
+/* ===================================
+   CATEGORY LABELS
+=================================== */
+
+.pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    color: #075985;
+    background: #e0f2fe;
+
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    align-self: flex-start;
+}
+
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+.button {
+    display: inline-block;
+
+    background: linear-gradient(
+        135deg,
+        #7dd3fc,
+        #38bdf8
+    );
+
+    color: #0f172a;
+    text-decoration: none;
+
+    border: 0;
+    border-radius: 40px;
+
+    padding: 13px 22px;
+
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+}
+
+.button:hover {
+    background: #bae6fd;
+}
+
+
+/* ===================================
+   INDIVIDUAL ARTICLE LAYOUT
+=================================== */
+
+.article {
+    width: min(760px, 90%);
+
+    margin: 45px auto 65px;
+
+    background: white;
+    border-radius: 16px;
+
+    padding: clamp(24px, 5vw, 55px);
+
+    box-shadow: 0 6px 24px #0f172a0c;
+}
+
+.article h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.article h2 {
+    margin-top: 38px;
+    line-height: 1.3;
+    color: #0f172a;
+}
+
+.article p,
+.article li {
+    font-size: 1.05rem;
+}
+
+.article li {
+    margin-bottom: 8px;
+}
+
+.article .lead {
+    font-size: 1.2rem;
+    color: #334155;
+}
+
+.muted {
+    color: #64748b;
+}
+
+
+/* ===================================
+   ARTICLE CALLOUT BOXES
+=================================== */
+
+.callout {
+    border-left: 5px solid #38bdf8;
+
+    background: #eff6ff;
+
+    padding: 18px 22px;
+    margin: 28px 0;
+}
+
+
+/* ===================================
+   ORIGINAL SIGNUP BOX
+=================================== */
+
+.signup {
+    background: #0f172a;
+    color: white;
+
+    border-radius: 16px;
+
+    padding: 30px;
+    margin-top: 45px;
+}
+
+.signup p {
+    color: #cbd5e1;
+}
+
+
+/* ===================================
+   RELATED ARTICLES
+=================================== */
+
+.related {
+    border-top: 1px solid #e2e8f0;
+
+    margin-top: 40px;
+    padding-top: 25px;
+}
+
+.related li {
+    margin: 8px 0;
+}
+
+
+/* ===================================
+   BREADCRUMBS
+=================================== */
+
+.breadcrumbs {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+
+/* ===================================
+   FOOTER
+=================================== */
+
+.footer {
+    padding: 32px 5%;
+    text-align: center;
+
+    color: #64748b;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+
+/* ===================================
+   STUDENT DAD ARTICLE CTA
+=================================== */
+
+.article-cta {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #172b49
+    );
+
+    color: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 38px 42px;
+
+    margin: 45px 0 35px;
+
+    height: auto;
+    min-height: 0;
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+}
+
+
+/* CTA CONTENT */
+
+.article-cta-content {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+
+/* CTA TOP LABEL */
+
+.article-cta-label {
+    display: inline-block;
+
+    color: #7dd3fc;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 14px;
+}
+
+
+/* CTA HEADLINE */
+
+.article-cta h2 {
+    color: #ffffff;
+
+    font-size: clamp(1.65rem, 3vw, 2.15rem);
+
+    line-height: 1.25;
+
+    margin: 0 0 15px;
+}
+
+.article-cta h2 span {
+    color: #7dd3fc;
+}
+
+
+/* CTA SUBTITLE */
+
+.article-cta-subtitle {
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    color: #ffffff !important;
+
+    margin-bottom: 15px;
+}
+
+
+/* CTA DESCRIPTION */
+
+.article-cta-description {
+    font-size: 1rem;
+    line-height: 1.7;
+
+    color: #cbd5e1 !important;
+
+    margin-bottom: 20px;
+}
+
+
+/* CTA BENEFITS */
+
+.article-cta-benefits {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 22px 0 28px;
+}
+
+.article-cta-benefits li {
+    position: relative;
+
+    padding-left: 28px;
+
+    margin-bottom: 10px;
+
+    font-size: 0.98rem;
+
+    color: #e2e8f0;
+}
+
+.article-cta-benefits li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 0;
+
+    color: #7dd3fc;
+
+    font-weight: 800;
+}
+
+
+/* CTA BUTTON */
+
+.article-cta-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #7dd3fc,
+        #38bdf8
+    );
+
+    color: #0f172a;
+
+    padding: 15px 28px;
+
+    border-radius: 50px;
+
+    font-weight: 800;
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.article-cta-button:hover {
+    background: #bae6fd;
+    transform: translateY(-2px);
+}
+
+
+/* CTA SMALL NOTE */
+
+.article-cta-note {
+    margin-top: 13px;
+
+    font-size: 0.82rem !important;
+
+    color: #94a3b8 !important;
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVENESS
+=================================== */
+
+@media (max-width: 600px) {
+
+    /* GENERAL */
+
+    .intro {
+        padding: 55px 0;
+    }
+
+    .header nav {
+        gap: 14px;
+    }
+
+    .article {
+        margin-top: 20px;
+    }
+
+    .section {
+        padding: 35px 0;
+    }
+
+    /* ARTICLE CTA */
+
+    .article-cta {
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    .article-cta h2 {
+        font-size: 1.65rem;
+    }
+
+    .article-cta-button {
+        width: 100%;
+        padding: 15px 18px;
+        text-align: center;
+    }
+
+}
+
+
+/* ===================================
+   REDUCED MOTION ACCESSIBILITY
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .article-cta-button {
+        transition: none;
+    }
+
+    .article-cta-button:hover {
+        transform: none;
+    }
+
+}
