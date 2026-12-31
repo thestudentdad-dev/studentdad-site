@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Aheadly | AI Academic Assistant by The Student Dad</title>
+
+  <meta name="description"
+    content="Meet Aheadly, an AI academic assistant designed to help college students organize coursework, anticipate deadlines, and plan around real life. Join the early-access waitlist.">
+
+  <link rel="icon" type="image/png" href="/StudentDadLogo.png">
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --text: #334155;
+      --muted: #64748b;
+      --light: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: white;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: #020617;
+      color: white;
+      padding: 18px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--sky); }
+
+    .back-link {
+      font-size: 14px;
+      text-decoration: none;
+      color: #cbd5e1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      color: white;
+      padding: 105px 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.12;
+      max-width: 900px;
+      margin: 20px auto;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: #cbd5e1;
+      font-size: 19px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 15px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #1d4ed8; }
+
+    .hero-note {
+      margin-top: 22px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    section { padding: 80px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 45px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: white;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .card p {
+      color: var(--text);
+      margin: 0;
+    }
+
+    .soft { background: var(--light); }
+
+    .steps {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .step {
+      padding: 24px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .step strong {
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .step p {
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .waitlist {
+      background: #eff6ff;
+      text-align: center;
+    }
+
+    .signup-box {
+      background: white;
+      max-width: 620px;
+      margin: 30px auto 0;
+      padding: 32px;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+    }
+
+    .signup-box p {
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      max-width: 650px;
+      margin: 20px auto;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    footer {
+      background: #020617;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      .features { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      section { padding: 60px 0; }
+      .signup-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      THE STUDENT DAD <span>OS</span>
+    </a>
+
+    <a class="back-link" href="/">
+      Back to The Student Dad
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        Introducing Aheadly • Coming Soon
+      </div>
+
+      <h1>
+        College is complicated.<br>
+        Your academic plan shouldn't be.
+      </h1>
+
+      <p>
+        Meet your personal AI academic assistant.
+        Organize coursework, anticipate deadlines,
+        and plan your semester around the life
+        you're actually living.
+      </p>
+
+      <a class="button" href="#early-access">
+        Join the Early Access Waitlist
+      </a>
+
+      <div class="hero-note">
+        Free to join • No obligation • Early development
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="container">
+      <div class="section-heading">
+        <h2>
+          You have enough to manage already.
+        </h2>
+
+        <p>
+          Between classes, work, family, and everything
+          else, staying ahead academically can feel
+          like another full-time responsibility.
+        </p>
+      </div>
+
+      <div class="features">
+
+        <div class="card">
+          <h3>Less Manual Planning</h3>
+          <p>
+            We're developing automatic syllabus processing
+            to identify assignments, exams, and deadlines
+            without entering everything individually.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>A Plan Built Around You</h3>
+          <p>
+            Your academic plan should account for
+            your available time, upcoming deadlines,
+            and competing responsibilities.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>An Assistant That Thinks Ahead</h3>
+          <p>
+            Ask what's important today, explore upcoming
+            workload conflicts, and eventually adjust
+            your plan through conversation.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <h2>How Aheadly Is Designed to Work</h2>
+        <p>
+          A simpler way to manage the academic side of life.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <strong>01. Add Your Courses</strong>
+          <p>
+            Enter your classes or, when available,
+            upload your syllabi for automatic extraction.
+          </p>
+        </div>
+
+        <div class="step">
+          <strong>02. Tell Us When You're Available</strong>
+          <p>
+            Set realistic academic work windows around
+            employment, family, and personal commitments.
+          </p>
+        </div>
+
+        <div class="step">
+          <strong>03. Receive Your Academic Plan</strong>
+          <p>
+            Get proposed work sessions based on
+            deadlines, estimated effort, and availability.
+          </p>
+        </div>
+
+        <div class="step">
+          <strong>04. Work With Your AI Assistant</strong>
+          <p>
+            Ask questions, understand priorities,
+            and eventually approve conversational
+            adjustments when life changes.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist" id="early-access">
+    <div class="container">
+
+      <h2>Be Among the First to Try Aheadly</h2>
+
+      <p>
+        We're building Aheadly for students who want
+        to spend less time organizing college
+        and more time making progress.
+      </p>
+
+      <div class="signup-box">
+        <h3>Join the Early Access List</h3>
+
+        <p>
+          Get occasional development updates and
+          invitations to future beta testing.
+        </p>
+
+        <!--
+          MAILERLITE FORM GOES HERE.
+          Replace this comment with the
+          individual MailerLite form embed code.
+        -->
+
+        <div id="mailerlite-form-placeholder">
+          <p>
+            Early-access signup form coming soon.
+          </p>
+        </div>
+
+      </div>
+
+      <p class="disclaimer">
+        Aheadly is currently in development.
+        Joining the waitlist does not guarantee
+        beta access or a specific launch date.
+        You can unsubscribe from updates at any time.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Aheadly by The Student Dad
+  </p>
+
+  <p>
+    Built for students balancing college
+    with everything else in life.
+  </p>
+
+  <p>
+    © The Student Dad
+  </p>
+</footer>
+
+</body>
+</html>
