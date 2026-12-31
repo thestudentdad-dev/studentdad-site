@@ -217,6 +217,15 @@
       .signup-box { padding: 22px; }
     }
   </style>
+  <!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2864080');
+</script>
+<!-- End MailerLite Universal -->
 </head>
 
 <body>
@@ -253,9 +262,13 @@
         you're actually living.
       </p>
 
-      <a class="button" href="#early-access">
-        Join the Early Access Waitlist
-      </a>
+      <a
+  class="button ml-onclick-form"
+  href="#early-access"
+  onclick="ml('show', 'QzFvnb', true); return false;"
+>
+  Join the Early Access Waitlist
+</a>
 
       <div class="hero-note">
         Free to join • No obligation • Early development
@@ -369,23 +382,19 @@
         and more time making progress.
       </p>
 
-      <div class="signup-box">
-        <h3>Join the Early Access List</h3>
+<a
+  class="button ml-onclick-form"
+  href="#early-access"
+  onclick="ml('show', 'QzFvnb', true); return false;"
+>
+  Join the Early Access List
+</a>
 
         <p>
           Get occasional development updates and
           invitations to future beta testing.
         </p>
 
-        <!-- MailerLite Universal -->
-<script>
-    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-    ml('account', '2864080');
-</script>
-<!-- End MailerLite Universal -->
 
       </div>
 
