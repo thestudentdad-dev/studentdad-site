@@ -693,10 +693,13 @@ ml('account', '2864080');
       around the life you're actually living.
     </p>
 
-    <a href="#early-access"
-       class="button waitlist-trigger">
-      Join the Early Access Waitlist →
-    </a>
+    <a
+  href="#early-access"
+  class="button ml-onclick-form"
+  onclick="ml('show', 'QzFvnb', true); return false;"
+>
+  Join the Early Access Waitlist →
+</a>
 
     <div class="hero-note">
       Free to join · No obligation · Currently in development
@@ -1126,10 +1129,13 @@ ml('account', '2864080');
       to participate in future testing.
     </p>
 
-    <a href="#early-access"
-       class="button waitlist-trigger">
-      Join the ACE Early Access Waitlist →
-    </a>
+   <a
+  href="#early-access"
+  class="button ml-onclick-form"
+  onclick="ml('show', 'QzFvnb', true); return false;"
+>
+  Join the ACE Early Access Waitlist →
+</a>
 
     <div id="signup-error"
          class="signup-error"
@@ -1181,33 +1187,6 @@ ml('account', '2864080');
   </div>
 
 </footer>
-
-<!-- WAITLIST BUTTON HANDLER -->
-
-<script>
-document.querySelectorAll('.waitlist-trigger')
-  .forEach(function(button) {
-
-    button.addEventListener('click', function(event) {
-
-      if (typeof window.ml === 'function') {
-        event.preventDefault();
-        window.ml('show', 'QzFvnb', true);
-      } else {
-        // Keep the anchor fallback if MailerLite
-        // has not initialized.
-        var error = document.getElementById('signup-error');
-
-        if (error) {
-          error.textContent =
-            'The signup form is unavailable right now. Please try again shortly.';
-        }
-      }
-
-    });
-
-  });
-</script>
 
 </body>
 </html>
