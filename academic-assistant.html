@@ -1,495 +1,1213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>ACE Academic | AI Academic Assistant by The Student Dad</title>
+<title>ACE Academic | Your Personal AI Academic Assistant</title>
 
-  <meta name="description"
-    content="Meet ACE, an AI academic assistant designed to help college students organize coursework, anticipate deadlines, and plan around real life. Join the early-access waitlist.">
+<meta name="description" content="Meet ACE Academic, the AI-powered academic assistant built for busy college students. Organize coursework, stay ahead of deadlines, and plan around real life. Join the early-access waitlist.">
 
-  <link rel="icon" type="image/png" href="/StudentDadLogo.png">
+<link rel="icon" type="image/png" href="/StudentDadLogo.png">
 
-  <style>
-    :root {
-      --navy: #0f172a;
-      --blue: #2563eb;
-      --sky: #38bdf8;
-      --text: #334155;
-      --muted: #64748b;
-      --light: #f8fafc;
-    }
+<style>
+:root {
+  --navy: #0f172a;
+  --dark: #020617;
+  --blue: #2563eb;
+  --bright: #155dfb;
+  --sky: #38bdf8;
+  --text: #334155;
+  --muted: #64748b;
+  --light: #f8fafc;
+  --border: #e2e8f0;
+}
 
-    * { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--navy);
-      background: white;
-      line-height: 1.7;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    a { color: inherit; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: white;
+  line-height: 1.65;
+}
 
-    .container {
-      width: min(1100px, 92%);
-      margin: auto;
-    }
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
 
-    header {
-      background: #020617;
-      color: white;
-      padding: 18px 0;
-    }
+a {
+  text-decoration: none;
+}
 
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+img {
+  max-width: 100%;
+  height: auto;
+}
 
-    .brand {
-      font-size: 19px;
-      font-weight: 800;
-      text-decoration: none;
-    }
+section {
+  padding: 95px 0;
+}
 
-    .brand span { color: var(--sky); }
+h1, h2, h3 {
+  line-height: 1.2;
+}
 
-    .back-link {
-      font-size: 14px;
-      text-decoration: none;
-      color: #cbd5e1;
-    }
+h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1px;
+}
 
-    .hero {
-      background: linear-gradient(135deg, #0f172a, #1e3a5f);
-      color: white;
-      padding: 105px 0;
-      text-align: center;
-    }
+p {
+  color: var(--text);
+}
 
-    .eyebrow {
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 700;
-      font-size: 13px;
-    }
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
-    h1 {
-      font-size: clamp(36px, 6vw, 62px);
-      line-height: 1.12;
-      max-width: 900px;
-      margin: 20px auto;
-    }
+/* HEADER */
 
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 32px;
-      color: #cbd5e1;
-      font-size: 19px;
-    }
+header {
+  background: var(--dark);
+  color: white;
+  border-bottom: 1px solid #1e293b;
+}
 
-    .button {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      padding: 15px 28px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none;
-    }
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
 
-    .button:hover { background: #1d4ed8; }
+.brand {
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
+}
 
-    .hero-note {
-      margin-top: 22px;
-      color: #cbd5e1;
-      font-size: 13px;
-    }
-/* ACE ACADEMIC HERO REFINEMENT */
+.brand span {
+  color: var(--sky);
+}
+
+.back-link {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: white;
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--blue);
+  color: white;
+  padding: 16px 30px;
+  border-radius: 11px;
+  font-weight: 700;
+  border: none;
+  transition: background .2s, transform .2s;
+  text-align: center;
+}
+
+.button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
+}
+
+/* HERO */
 
 .hero {
-  padding: 85px 0 95px;
+  background:
+    radial-gradient(circle at 50% 0%, #1e40af55, transparent 55%),
+    linear-gradient(135deg, #020617, #0f172a 65%, #172554);
+
+  color: white;
+  text-align: center;
+  padding: 105px 0 115px;
 }
 
-.ace-product-name {
-  font-size: clamp(52px, 8vw, 88px);
+.status-badge {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid #3b82f6;
+  background: #1e3a8a55;
+  border-radius: 100px;
+  color: #bfdbfe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.product-name {
+  font-size: clamp(54px, 8vw, 96px);
   font-weight: 800;
+  letter-spacing: -3px;
+  margin: 28px auto 10px;
   line-height: 1.05;
-  letter-spacing: -2px;
-  margin: 18px auto 14px;
-  color: #ffffff;
 }
 
-.ace-product-name span {
-  color: #38bdf8;
+.product-name span {
+  color: var(--sky);
 }
 
-.ace-tagline {
-  color: #ffffff;
-  font-size: clamp(22px, 3vw, 30px);
+.hero-tagline {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 700;
+  color: white;
+  margin: 20px auto;
+  max-width: 850px;
+  letter-spacing: -1px;
+}
+
+.hero-description {
+  max-width: 710px;
+  margin: 0 auto 32px;
+  color: #cbd5e1;
+  font-size: 19px;
+}
+
+.hero-note {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+.hero-highlights {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.hero-highlights span::before {
+  content: "✓ ";
+  color: var(--sky);
+  font-weight: bold;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 55px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* COMMAND CENTER */
+
+.command-section {
+  background: var(--light);
+}
+
+.dashboard-frame {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 65px rgba(15,23,42,.12);
+}
+
+.browser-bar {
+  background: #f1f5f9;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.browser-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.browser-dots span:first-child {
+  background: #f87171;
+}
+
+.browser-dots span:nth-child(2) {
+  background: #fbbf24;
+}
+
+.browser-dots span:nth-child(3) {
+  background: #4ade80;
+}
+
+.browser-title {
+  margin: auto;
+  color: #64748b;
+  font-size: 13px;
   font-weight: 600;
-  margin: 0 auto 28px;
-  line-height: 1.3;
 }
 
-.ace-hero-message {
-  color: #e2e8f0 !important;
-  font-size: 20px !important;
+.dashboard-image {
+  display: block;
+  width: 100%;
+}
+
+.preview-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+/* BENEFITS */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.benefit-card {
+  background: white;
+  padding: 34px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15,23,42,.04);
+}
+
+.benefit-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.benefit-card h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.benefit-card p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* ASSISTANT SHOWCASE */
+
+.assistant-section {
+  background: #f8fafc;
+}
+
+.assistant-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.assistant-copy h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 18px 0;
+}
+
+.assistant-copy p {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.assistant-points {
+  margin-top: 30px;
+}
+
+.assistant-points div {
+  margin-bottom: 16px;
   font-weight: 600;
-  margin-bottom: 10px !important;
+  color: var(--text);
 }
 
-.ace-hero-description {
-  max-width: 620px;
-  margin: 0 auto 30px !important;
-  color: #cbd5e1 !important;
-  font-size: 17px !important;
-  line-height: 1.7;
+.assistant-points div::before {
+  content: "✓";
+  color: var(--blue);
+  margin-right: 12px;
 }
 
-.hero .button {
-  margin-top: 8px;
+/* CHAT PREVIEW */
+
+.chat-preview {
+  background: white;
+  border: 1px solid #dbe3ef;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 55px rgba(15,23,42,.10);
 }
 
-@media (max-width: 600px) {
-  .hero {
-    padding: 65px 0 75px;
+.chat-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.chat-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.chat-header strong {
+  display: block;
+  font-size: 16px;
+}
+
+.chat-header small {
+  color: var(--muted);
+}
+
+.chat-body {
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  max-height: 540px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+.chat-message {
+  padding: 14px 17px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 88%;
+}
+
+.chat-message.assistant {
+  background: white;
+  color: var(--text);
+  border: 1px solid #e2e8f0;
+  align-self: flex-start;
+}
+
+.chat-message.user {
+  background: #2454f4;
+  color: white;
+  align-self: flex-end;
+}
+
+.chat-footer {
+  padding: 17px 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.step {
+  padding: 25px;
+  border-top: 3px solid var(--blue);
+}
+
+.step-number {
+  color: var(--blue);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 20px;
+  margin: 18px 0 12px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* FUTURE VISION */
+
+.future-section {
+  background: #eff6ff;
+}
+
+.future-box {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.future-box p {
+  font-size: 18px;
+  color: var(--text);
+}
+
+.future-label {
+  display: inline-block;
+  background: white;
+  border: 1px solid #bfdbfe;
+  border-radius: 100px;
+  padding: 7px 15px;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* WAITLIST */
+
+.waitlist {
+  background: linear-gradient(135deg, #020617, #172554);
+  color: white;
+  text-align: center;
+}
+
+.waitlist h2 {
+  color: white;
+  max-width: 780px;
+  margin: 20px auto;
+}
+
+.waitlist p {
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 18px;
+}
+
+.waitlist .disclaimer {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.signup-error {
+  color: #fecaca;
+  font-size: 14px;
+  margin-top: 14px;
+  min-height: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #020617;
+  color: #94a3b8;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+footer p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+footer strong {
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .assistant-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .ace-product-name {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    padding: 80px 0;
+  }
+
+  .product-name {
     letter-spacing: -1px;
   }
 
-  .ace-tagline {
-    margin-bottom: 22px;
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .hero-highlights {
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .chat-body {
+    max-height: 470px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 350px;
   }
 }
-    section { padding: 80px 0; }
 
-    .section-heading {
-      text-align: center;
-      max-width: 750px;
-      margin: 0 auto 45px;
-    }
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-    h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.2;
-      margin-bottom: 18px;
-    }
+  .button {
+    transition: none;
+  }
+}
+</style>
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      padding: 30px;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      background: white;
-    }
-
-    .card h3 {
-      font-size: 21px;
-      margin: 0 0 12px;
-    }
-
-    .card p {
-      color: var(--text);
-      margin: 0;
-    }
-
-    .soft { background: var(--light); }
-
-    .steps {
-      max-width: 760px;
-      margin: auto;
-    }
-
-    .step {
-      padding: 24px 0;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .step strong {
-      color: var(--blue);
-      font-size: 18px;
-    }
-
-    .step p {
-      color: var(--text);
-      margin-bottom: 0;
-    }
-
-    .waitlist {
-      background: #eff6ff;
-      text-align: center;
-    }
-
-    .signup-box {
-      background: white;
-      max-width: 620px;
-      margin: 30px auto 0;
-      padding: 32px;
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-    }
-
-    .signup-box p {
-      color: var(--muted);
-    }
-
-    .disclaimer {
-      max-width: 650px;
-      margin: 20px auto;
-      font-size: 13px;
-      color: #475569;
-    }
-
-    footer {
-      background: #020617;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 35px 20px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 750px) {
-      .features { grid-template-columns: 1fr; }
-      .hero { padding: 75px 0; }
-      section { padding: 60px 0; }
-      .signup-box { padding: 22px; }
-    }
-  </style>
-  <!-- MailerLite Universal -->
+<!-- MailerLite Universal -->
 <script>
-    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
-    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
-    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
-    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-    ml('account', '2864080');
+(function(w,d,e,u,f,l,n){
+  w[f]=w[f]||function(){
+    (w[f].q=w[f].q||[]).push(arguments);
+  };
+  l=d.createElement(e);
+  l.async=1;
+  l.src=u;
+  n=d.getElementsByTagName(e)[0];
+  n.parentNode.insertBefore(l,n);
+})
+(window,document,'script',
+'https://assets.mailerlite.com/js/universal.js','ml');
+
+ml('account', '2864080');
 </script>
 <!-- End MailerLite Universal -->
+
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <div class="container header-inner">
+
     <a class="brand" href="/">
       THE STUDENT DAD <span>OS</span>
     </a>
 
     <a class="back-link" href="/">
-      Back to The Student Dad
+      ← Back to The Student Dad
     </a>
+
   </div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero">
   <div class="container">
 
-    <div class="eyebrow">
-      Introducing Your New Academic Assistant
+    <div class="status-badge">
+      INTRODUCING ACE ACADEMIC · IN DEVELOPMENT
     </div>
 
-    <h1 class="ace-product-name">
+    <h1 class="product-name">
       ACE <span>Academic</span>
     </h1>
 
-    <h2 class="ace-tagline">
-      Your semester's personal AI assistant.
+    <h2 class="hero-tagline">
+      Your semester. Under control.
     </h2>
 
-    <p class="ace-hero-message">
-      College is complicated. Managing it shouldn't be.
+    <p class="hero-description">
+      Meet your personal AI academic assistant,
+      designed to help you stay ahead of deadlines,
+      organize coursework, and make college fit
+      around the life you're actually living.
     </p>
 
-    <p class="ace-hero-description">
-      Organize coursework, anticipate deadlines,
-      and build an academic plan around the life
-      you're actually living.
-    </p>
-
-    <a
-      class="button ml-onclick-form"
-      href="#early-access"
-      onclick="ml('show', 'QzFvnb', true); return false;"
-    >
-      Join the Early Access Waitlist
+    <a href="#early-access"
+       class="button waitlist-trigger">
+      Join the Early Access Waitlist →
     </a>
 
     <div class="hero-note">
-      Free to join • No obligation • Currently in development
+      Free to join · No obligation · Currently in development
+    </div>
+
+    <div class="hero-highlights">
+      <span>Understand your workload</span>
+      <span>Plan around real life</span>
+      <span>Stay ahead of deadlines</span>
     </div>
 
   </div>
 </section>
 
-  <section class="soft">
-    <div class="container">
-      <div class="section-heading">
-        <h2>
-          You have enough to manage already.
-        </h2>
+<!-- COMMAND CENTER -->
 
-        <p>
-          Between classes, work, family, and everything
-          else, staying ahead academically can feel
-          like another full-time responsibility.
-        </p>
+<section class="command-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">
+        YOUR ACADEMIC COMMAND CENTER
       </div>
 
-      <div class="features">
-
-        <div class="card">
-          <h3>Less Manual Planning</h3>
-          <p>
-            We're developing automatic syllabus processing
-            to identify assignments, exams, and deadlines
-            without entering everything individually.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>A Plan Built Around You</h3>
-          <p>
-            Your academic plan should account for
-            your available time, upcoming deadlines,
-            and competing responsibilities.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>An Assistant That Thinks Ahead</h3>
-          <p>
-            Ask what's important today, explore upcoming
-            workload conflicts, and eventually adjust
-            your plan through conversation.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-heading">
-        <h2>How ACE Is Designed to Work</h2>
-        <p>
-          A simpler way to manage the academic side of life.
-        </p>
-      </div>
-
-      <div class="steps">
-
-        <div class="step">
-          <strong>01. Add Your Courses</strong>
-          <p>
-            Enter your classes or, when available,
-            upload your syllabi for automatic extraction.
-          </p>
-        </div>
-
-        <div class="step">
-          <strong>02. Tell Us When You're Available</strong>
-          <p>
-            Set realistic academic work windows around
-            employment, family, and personal commitments.
-          </p>
-        </div>
-
-        <div class="step">
-          <strong>03. Receive Your Academic Plan</strong>
-          <p>
-            Get proposed work sessions based on
-            deadlines, estimated effort, and availability.
-          </p>
-        </div>
-
-        <div class="step">
-          <strong>04. Work With Your AI Assistant</strong>
-          <p>
-            Ask questions, understand priorities,
-            and eventually approve conversational
-            adjustments when life changes.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="waitlist" id="early-access">
-    <div class="container">
-
-      <h2>Be Among the First to Try ACE</h2>
+      <h2>
+        Everything that matters.
+        One place.
+      </h2>
 
       <p>
-        We're building ACE for students who want
-        to spend less time organizing college
-        and more time making progress.
-      </p>
+        Stop juggling assignment lists, calendars,
+        and scattered deadlines.
 
-<a
-  class="button ml-onclick-form"
-  href="#early-access"
-  onclick="ml('show', 'QzFvnb', true); return false;"
->
-  Join the Early Access List
-</a>
-
-        <p>
-          Get occasional development updates and
-          invitations to future beta testing.
-        </p>
-
-
-      </div>
-
-      <p class="disclaimer">
-        ACE Academic is currently in development.
-        Joining the waitlist does not guarantee
-        beta access or a specific launch date.
-        You can unsubscribe from updates at any time.
+        ACE brings your academic priorities,
+        upcoming coursework, and planning tools
+        together in one Command Center.
       </p>
 
     </div>
-  </section>
+
+    <div class="dashboard-frame">
+
+      <div class="browser-bar">
+
+        <div class="browser-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="browser-title">
+          ACE Academic · Command Center
+        </div>
+
+      </div>
+
+      <img
+        class="dashboard-image"
+        src="/ace-command-center.png"
+        alt="ACE Academic Command Center showing courses, outstanding assignments, daily academic briefing, and upcoming deadlines."
+        loading="lazy"
+      >
+
+    </div>
+
+    <p class="preview-note">
+      Actual ACE Academic development preview.
+      Interface and functionality may change before launch.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">
+        BUILT FOR REAL LIFE
+      </div>
+
+      <h2>
+        College is demanding.
+        Managing it shouldn't be.
+      </h2>
+
+      <p>
+        ACE is being built for students balancing
+        school with work, family, and everything else.
+      </p>
+
+    </div>
+
+    <div class="benefits">
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">01</div>
+
+        <h3>
+          Spend Less Time Planning
+        </h3>
+
+        <p>
+          Keep coursework and deadlines organized
+          without constantly switching between
+          different tools.
+
+          Automatic syllabus processing is also
+          planned for future development.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">02</div>
+
+        <h3>
+          Study Around Your Life
+        </h3>
+
+        <p>
+          Build proposed academic work sessions
+          around your available study hours,
+          upcoming assignments, and real
+          responsibilities.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">03</div>
+
+        <h3>
+          Stay Five Steps Ahead
+        </h3>
+
+        <p>
+          Understand what needs attention today
+          and see upcoming deadlines before
+          they become last-minute emergencies.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section class="assistant-section">
+
+  <div class="container assistant-layout">
+
+    <div class="assistant-copy">
+
+      <div class="eyebrow">
+        MEET YOUR AI ACADEMIC ASSISTANT
+      </div>
+
+      <h2>
+        Only have 30 minutes?
+        Make them count.
+      </h2>
+
+      <p>
+        You don't always have hours to study.
+
+        Sometimes you've got 30 minutes
+        between work, family, and everything else.
+      </p>
+
+      <p>
+        ACE can help you understand your
+        academic workload, discuss upcoming
+        deadlines, and identify productive
+        next steps based on your schedule.
+      </p>
+
+      <div class="assistant-points">
+
+        <div>
+          Ask about your upcoming coursework
+        </div>
+
+        <div>
+          Understand your academic priorities
+        </div>
+
+        <div>
+          Get suggestions for limited study time
+        </div>
+
+        <div>
+          Think through your upcoming schedule
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CHAT PREVIEW -->
+
+    <div class="chat-preview">
+
+      <div class="chat-header">
+
+        <div class="chat-avatar">
+          ACE
+        </div>
+
+        <div>
+          <strong>ACE Academic Assistant</strong>
+          <small>AI-powered academic guidance</small>
+        </div>
+
+      </div>
+
+      <div class="chat-body">
+
+        <div class="chat-message assistant">
+          Hi! I'm your academic assistant.
+          I can help you understand your workload,
+          prioritize coursework, and think through
+          your upcoming schedule.
+        </div>
+
+        <div class="chat-message user">
+          What's my schedule looking like today?
+        </div>
+
+        <div class="chat-message assistant">
+          You don't have any study sessions
+          scheduled today.
+
+          Your next planned work is January 5,
+          preparing for Biology Quiz 1.
+
+          You also have upcoming quiz and lab
+          deadlines to keep in mind.
+        </div>
+
+        <div class="chat-message user">
+          I only have 30 minutes to study.
+        </div>
+
+        <div class="chat-message assistant">
+          Let's make those 30 minutes count.
+
+          Focus on Biology Quiz 1 preparation.
+
+          Practice recalling key concepts and
+          identify any topics you find challenging.
+
+          That can make your scheduled review
+          session more productive.
+        </div>
+
+      </div>
+
+      <div class="chat-footer">
+        Condensed example from an ACE development test.
+        The assistant currently provides guidance
+        and cannot directly modify academic records.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section>
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="eyebrow">
+        HOW ACE WORKS
+      </div>
+
+      <h2>
+        A smarter way to approach your semester.
+      </h2>
+
+      <p>
+        Designed to help you move from
+        scattered assignments to a more
+        organized academic routine.
+      </p>
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+
+        <div class="step-number">01</div>
+
+        <h3>Add Your Courses</h3>
+
+        <p>
+          Organize your classes and assignments
+          in one academic workspace.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">02</div>
+
+        <h3>Set Your Availability</h3>
+
+        <p>
+          Tell ACE when you realistically
+          have time for academic work.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">03</div>
+
+        <h3>Build Your Study Plan</h3>
+
+        <p>
+          Generate proposed study sessions
+          around your assignments,
+          deadlines, and available time.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">04</div>
+
+        <h3>Ask ACE for Guidance</h3>
+
+        <p>
+          Discuss your workload, understand
+          priorities, and plan your next steps
+          with your academic assistant.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FUTURE VISION -->
+
+<section class="future-section">
+
+  <div class="container future-box">
+
+    <div class="future-label">
+      ON THE ROADMAP
+    </div>
+
+    <h2>
+      Imagine uploading your syllabus
+      and letting ACE handle the organizing.
+    </h2>
+
+    <p>
+      We're working toward a future where
+      ACE can identify assignments, exams,
+      and deadlines directly from uploaded
+      course syllabi.
+
+      Less manual entry.
+      More time for the work that matters.
+    </p>
+
+    <p>
+      This capability is planned and is
+      not currently available.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- WAITLIST -->
+
+<section class="waitlist" id="early-access">
+
+  <div class="container">
+
+    <div class="status-badge">
+      EARLY INTEREST IS OPEN
+    </div>
+
+    <h2>
+      Your next semester deserves
+      a better system.
+    </h2>
+
+    <p>
+      ACE Academic is being built to help
+      busy students spend less time managing
+      college and more time making progress.
+
+      Join the early-interest waitlist for
+      development updates and opportunities
+      to participate in future testing.
+    </p>
+
+    <a href="#early-access"
+       class="button waitlist-trigger">
+      Join the ACE Early Access Waitlist →
+    </a>
+
+    <div id="signup-error"
+         class="signup-error"
+         role="status"
+         aria-live="polite"></div>
+
+    <p class="disclaimer">
+      Free to join. No obligation.
+
+      ACE Academic is currently in development.
+      Joining the waitlist does not guarantee
+      beta access or a specific launch date.
+
+      You can unsubscribe from updates at any time.
+    </p>
+
+  </div>
+
+</section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  <p>
-    ACE by The Student Dad
-  </p>
 
-  <p>
-    Built for students balancing college
-    with everything else in life.
-  </p>
+  <div class="container">
 
-  <p>
-    © The Student Dad
-  </p>
+    <p>
+      <strong>ACE Academic</strong>
+      by The Student Dad
+    </p>
+
+    <p>
+      Built for students balancing college
+      with everything else in life.
+    </p>
+
+    <p>
+      © The Student Dad
+    </p>
+
+    <p>
+      <a href="/" style="color:#93c5fd;">
+        Return to The Student Dad
+      </a>
+    </p>
+
+  </div>
+
 </footer>
+
+<!-- WAITLIST BUTTON HANDLER -->
+
+<script>
+document.querySelectorAll('.waitlist-trigger')
+  .forEach(function(button) {
+
+    button.addEventListener('click', function(event) {
+
+      if (typeof window.ml === 'function') {
+        event.preventDefault();
+        window.ml('show', 'QzFvnb', true);
+      } else {
+        // Keep the anchor fallback if MailerLite
+        // has not initialized.
+        var error = document.getElementById('signup-error');
+
+        if (error) {
+          error.textContent =
+            'The signup form is unavailable right now. Please try again shortly.';
+        }
+      }
+
+    });
+
+  });
+</script>
 
 </body>
 </html>
